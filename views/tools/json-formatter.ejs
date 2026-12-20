@@ -1,0 +1,49 @@
+<%
+  var btn = 'inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-full text-sm font-semibold transition-colors';
+  var ghost = btn + ' bg-background-light dark:bg-background-dark text-text-main dark:text-white hover:bg-primary hover:text-text-main';
+  var area = 'w-full h-[40vh] min-h-[260px] rounded-2xl p-4 font-mono text-sm bg-background-light dark:bg-background-dark text-text-main dark:text-white border border-gray-200/60 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-primary resize-y';
+%>
+<div class="rounded-3xl border border-gray-200/60 dark:border-zinc-800 bg-surface-light dark:bg-surface-dark p-4 sm:p-6">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+        <button id="btn-format" type="button" class="<%= btn %> bg-primary text-text-main hover:brightness-95">Format</button>
+        <button id="btn-minify" type="button" class="<%= ghost %>">Minify</button>
+        <button id="btn-sample" type="button" class="<%= ghost %>">Sample</button>
+        <button id="btn-clear" type="button" class="<%= ghost %>">Clear</button>
+
+        <label class="flex items-center gap-2 text-sm text-text-sub dark:text-gray-400 ml-auto">
+            Indent
+            <select id="json-indent" class="h-10 rounded-full px-3 bg-background-light dark:bg-background-dark text-text-main dark:text-white border border-gray-200/60 dark:border-zinc-800">
+                <option value="2" selected>2 spaces</option>
+                <option value="4">4 spaces</option>
+                <option value="tab">Tab</option>
+            </select>
+        </label>
+        <label class="flex items-center gap-2 text-sm text-text-sub dark:text-gray-400">
+            <input id="json-sort" type="checkbox" class="size-4 accent-[#f0f010]"> Sort keys
+        </label>
+    </div>
+
+    <div id="json-status" role="status" aria-live="polite" class="mb-4"></div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+        <div>
+            <label for="json-input" class="block text-sm font-semibold text-text-main dark:text-white mb-2">Input</label>
+            <textarea id="json-input" class="<%= area %>" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='{"key": "value"}'></textarea>
+        </div>
+        <div>
+            <div class="flex items-center justify-between mb-2">
+                <label for="json-output" class="text-sm font-semibold text-text-main dark:text-white">Output</label>
+                <div class="flex gap-2">
+                    <button id="btn-copy" type="button" class="<%= ghost %> !h-8 !px-3"><span class="material-symbols-outlined text-base">content_copy</span> Copy</button>
+                    <button id="btn-download" type="button" class="<%= ghost %> !h-8 !px-3"><span class="material-symbols-outlined text-base">download</span> Save</button>
+                </div>
+            </div>
+            <textarea id="json-output" class="<%= area %>" readonly spellcheck="false"></textarea>
+        </div>
+    </div>
+    <p class="mt-4 text-xs text-text-sub dark:text-gray-400 flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">lock</span> Sab kuch aapke browser mein hota hai. Kuch bhi upload nahi hota.
+    </p>
+</div>
+<script src="/js/tools/json-core.js"></script>
+<script src="/js/tools/json-formatter.js"></script>

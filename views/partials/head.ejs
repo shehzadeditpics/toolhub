@@ -1,3 +1,4 @@
+<% var meta = locals.meta || {}; var pageTitle = meta.title || (site.name + ': Free Online PDF, Image & Developer Tools'); var pageDesc = meta.description || (site.name + ' has 46 free online tools to edit and merge PDFs, compress images, convert HTML to Flutter and more. No upload, no sign-up.'); var pageUrl = site.url + (meta.path || ''); -%>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -52,9 +53,9 @@
 
 
     <!-- Essential Meta Tags -->
-    <title><%= site.name %>: Free Online PDF, Image &amp; Developer Tools</title>
-    <meta name="description" content="<%= site.name %> has 46 free online tools to edit and merge PDFs, compress images, convert HTML to Flutter and more. No upload, no sign-up.">
-    <link rel="canonical" href="<%= site.url %>">
+    <title><%= pageTitle %></title>
+    <meta name="description" content="<%= pageDesc %>">
+    <link rel="canonical" href="<%= pageUrl %>">
     
             <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
             
@@ -72,9 +73,9 @@
                 <!-- Open Graph / Facebook -->
                 <meta property="og:type" content="website">
                 <meta property="og:locale" content="en_US">
-                <meta property="og:url" content="<%= site.url %>">
-                <meta property="og:title" content="<%= site.name %>: Free Online PDF, Image &amp; Developer Tools">
-                <meta property="og:description" content="<%= site.name %> has 46 free online tools to edit and merge PDFs, compress images, convert HTML to Flutter and more. No upload, no sign-up.">
+                <meta property="og:url" content="<%= pageUrl %>">
+                <meta property="og:title" content="<%= pageTitle %>">
+                <meta property="og:description" content="<%= pageDesc %>">
                 <meta property="og:image" content="<%= site.url %>/images/og-image.png">
                 <meta property="og:image:secure_url" content="<%= site.url %>/images/og-image.png">
                 <meta property="og:image:type" content="image/png">
@@ -85,9 +86,9 @@
 
                 <!-- Twitter -->
                 <meta name="twitter:card" content="summary_large_image">
-                <meta name="twitter:url" content="<%= site.url %>">
-                <meta name="twitter:title" content="<%= site.name %>: Free Online PDF, Image &amp; Developer Tools">
-                <meta name="twitter:description" content="<%= site.name %> has 46 free online tools to edit and merge PDFs, compress images, convert HTML to Flutter and more. No upload, no sign-up.">
+                <meta name="twitter:url" content="<%= pageUrl %>">
+                <meta name="twitter:title" content="<%= pageTitle %>">
+                <meta name="twitter:description" content="<%= pageDesc %>">
                 <meta name="twitter:image" content="<%= site.url %>/images/og-image.png">
                 <meta name="twitter:image:alt" content="<%= site.name %> — Free Online Developer &amp; Design Tools">
 
@@ -132,10 +133,12 @@
     </script>
 
                 
-                    <!-- Page-specific Schema (SoftwareApplication / CollectionPage) -->
+                    <% if (!meta.path) { %>
+<!-- Page-specific Schema (SoftwareApplication / CollectionPage) -->
                     <script type="application/ld+json">
         {"@context":"https://schema.org","@type":"WebPage","name":"<%= site.name %> — Free Online Browser Tools for Developers & Designers","url":"<%= site.url %>","description":"Access 46 free client-side browser tools for developers, designers, and creators: PDF editing, image conversion, code formatting, color generation, and text manipulation with zero server uploads.","isPartOf":{"@type":"WebSite","name":"<%= site.name %>","url":"<%= site.url %>"},"about":[{"@type":"Thing","name":"PDF Utilities"},{"@type":"Thing","name":"Image Conversion & Compression"},{"@type":"Thing","name":"Web Development Tools"},{"@type":"Thing","name":"WebAssembly"}],"dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"<%= site.name %>","url":"<%= site.url %>","logo":{"@type":"ImageObject","url":"<%= site.url %>/images/favicon-192.png","width":192,"height":192},"founder":{"@type":"Person","name":"<%= site.author %>"},"sameAs":<%- JSON.stringify(Object.values(site.social).filter(Boolean)) %>,"contactPoint":{"@type":"ContactPoint","email":"<%= site.email %>","contactType":"customer support","url":"<%= site.url %>/contact"}}}
         </script>
+<% } %>
                     
 
                         
