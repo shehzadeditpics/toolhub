@@ -1,0 +1,20 @@
+
+<div class="<%= ui.card %>">
+
+    <label class="<%= ui.label %>">Regular Expression</label>
+    <input id="rx-pattern" class="<%= ui.input %> w-full mb-3" placeholder="[a-z]+">
+    <label class="<%= ui.label %>">Flags</label>
+    <input id="rx-flags" class="<%= ui.input %> w-full mb-3" value="gi">
+    <label class="<%= ui.label %>">Test Text</label>
+    <textarea id="rx-text" class="<%= ui.area %>"></textarea>
+    <pre id="rx-result" class="whitespace-pre-wrap break-all mt-4"></pre>
+  
+<div class="flex flex-wrap gap-2 mt-4">
+  <button id="tool-copy" class="<%= ui.primary %>">Copy Result</button>
+  <button id="tool-clear" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="tool-status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+<script src="/js/tools/regex-tester.js"></script>

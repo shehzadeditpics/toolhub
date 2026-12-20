@@ -1,0 +1,27 @@
+
+<div class="<%= ui.card %>">
+
+    <div id="gr-preview" class="w-full h-48 rounded-2xl mb-4"></div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="<%= ui.label %>">First Color</label>
+        <input id="gr-a" type="color" value="#6366f1" class="w-full h-12">
+      </div>
+      <div>
+        <label class="<%= ui.label %>">Second Color</label>
+        <input id="gr-b" type="color" value="#ec4899" class="w-full h-12">
+      </div>
+    </div>
+    <label class="<%= ui.label %> mt-4">Angle: <span id="gr-angle">90</span>°</label>
+    <input id="gr-range" type="range" min="0" max="360" value="90" class="w-full">
+    <textarea id="gr-out" class="<%= ui.area %> mt-4" readonly></textarea>
+  
+<div class="flex flex-wrap gap-2 mt-4">
+  <button id="tool-copy" class="<%= ui.primary %>">Copy Result</button>
+  <button id="tool-clear" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="tool-status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+<script src="/js/tools/gradient-generator.js"></script>

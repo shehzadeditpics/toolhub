@@ -1,0 +1,22 @@
+
+<div class="<%= ui.card %>">
+
+    <label class="<%= ui.label %>">File Size</label>
+    <input id="fs-value" type="number" min="0" value="1" class="<%= ui.input %> w-full mb-3">
+    <label class="<%= ui.label %>">Unit</label>
+    <select id="fs-unit" class="<%= ui.input %> w-full mb-3">
+      <option>B</option><option>KB</option><option selected>MB</option>
+      <option>GB</option><option>TB</option>
+      <option>KiB</option><option>MiB</option><option>GiB</option><option>TiB</option>
+    </select>
+    <pre id="fs-result" class="whitespace-pre-wrap rounded-2xl bg-background-light dark:bg-background-dark p-4"></pre>
+  
+<div class="flex flex-wrap gap-2 mt-4">
+  <button id="tool-copy" class="<%= ui.primary %>">Copy Result</button>
+  <button id="tool-clear" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="tool-status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+<script src="/js/tools/file-size-calc.js"></script>

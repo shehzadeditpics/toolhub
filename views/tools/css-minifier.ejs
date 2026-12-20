@@ -1,0 +1,21 @@
+
+<div class="<%= ui.card %>">
+
+    <label class="<%= ui.label %>">Input CSS</label>
+    <textarea id="css-in" class="<%= ui.area %>" placeholder="Paste CSS here..."></textarea>
+    <div class="flex flex-wrap gap-2 my-4">
+      <button id="css-min" class="<%= ui.primary %>">Minify</button>
+      <button id="css-beautify" class="<%= ui.ghost %>">Beautify</button>
+    </div>
+    <label class="<%= ui.label %>">Output CSS</label>
+    <textarea id="css-out" class="<%= ui.area %>" readonly></textarea>
+  
+<div class="flex flex-wrap gap-2 mt-4">
+  <button id="tool-copy" class="<%= ui.primary %>">Copy Result</button>
+  <button id="tool-clear" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="tool-status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+<script src="/js/tools/css-minifier.js"></script>
