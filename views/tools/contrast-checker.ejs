@@ -1,0 +1,21 @@
+<div class="<%= ui.card %>">
+    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+        <div><label for="cc-fg" class="<%= ui.label %>">Text color</label>
+            <div class="flex gap-2"><input id="cc-fg-pick" type="color" value="#1c1c0d" class="h-10 w-12 rounded-full border-0 bg-transparent p-0" aria-label="Pick text color"><input id="cc-fg" type="text" value="#1c1c0d" maxlength="7" class="<%= ui.input %> flex-1 font-mono" spellcheck="false"></div></div>
+        <div><label for="cc-bg" class="<%= ui.label %>">Background color</label>
+            <div class="flex gap-2"><input id="cc-bg-pick" type="color" value="#f0f010" class="h-10 w-12 rounded-full border-0 bg-transparent p-0" aria-label="Pick background color"><input id="cc-bg" type="text" value="#f0f010" maxlength="7" class="<%= ui.input %> flex-1 font-mono" spellcheck="false"></div></div>
+    </div>
+    <button id="cc-swap" type="button" class="<%= ui.ghost %> mb-4"><span class="material-symbols-outlined text-base">swap_horiz</span> Swap colors</button>
+    <div id="cc-status" role="status" aria-live="polite" class="mb-4"></div>
+    <div class="grid md:grid-cols-2 gap-4">
+        <div id="cc-preview" class="rounded-2xl p-6 border border-gray-200/60 dark:border-zinc-800">
+            <div class="text-sm opacity-80 mb-1">Contrast ratio</div>
+            <div id="cc-ratio" class="text-4xl font-bold mb-3">--</div>
+            <p class="text-2xl font-bold">Large text sample</p>
+            <p class="text-base">Normal text sample: The quick brown fox jumps over the lazy dog.</p>
+        </div>
+        <div id="cc-result" class="flex flex-col gap-2"></div>
+    </div>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/contrast-core.js"></script><script src="/js/tools/contrast-checker.js"></script>

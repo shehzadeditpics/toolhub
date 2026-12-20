@@ -5,9 +5,11 @@ const tools = require('./data/tools.json');
 const site = require('./data/site');
 const categories = require('./data/categories');
 const pages = require('./data/pages');
+const ui = require('./data/ui');
 
 const app = express();
 app.locals.site = site;
+app.locals.ui = ui;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));

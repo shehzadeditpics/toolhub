@@ -1,0 +1,20 @@
+<div class="<%= ui.card %>">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+        <button id="b64-enc" type="button" class="<%= ui.primary %>">Encode</button>
+        <button id="b64-dec" type="button" class="<%= ui.primary %>">Decode</button>
+        <button id="b64-swap" type="button" class="<%= ui.ghost %>"><span class="material-symbols-outlined text-base">swap_horiz</span> Swap</button>
+        <button id="b64-clear" type="button" class="<%= ui.ghost %>">Clear</button>
+        <label class="flex items-center gap-2 text-sm text-text-sub dark:text-gray-400 ml-auto"><input id="b64-url" type="checkbox" class="size-4 accent-[#f0f010]"> URL-safe</label>
+    </div>
+    <div id="b64-status" role="status" aria-live="polite" class="mb-4"></div>
+    <div class="grid md:grid-cols-2 gap-4">
+        <div><label for="b64-in" class="<%= ui.label %>">Input</label><textarea id="b64-in" class="<%= ui.area %>" spellcheck="false" autocapitalize="off"></textarea></div>
+        <div>
+            <div class="flex items-center justify-between mb-2"><label for="b64-out" class="text-sm font-semibold text-text-main dark:text-white">Output</label>
+                <button id="b64-copy" type="button" class="<%= ui.ghost %> !h-8 !px-3"><span class="material-symbols-outlined text-base">content_copy</span> Copy</button></div>
+            <textarea id="b64-out" class="<%= ui.area %>" readonly spellcheck="false"></textarea>
+        </div>
+    </div>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/base64-core.js"></script><script src="/js/tools/base64-tool.js"></script>

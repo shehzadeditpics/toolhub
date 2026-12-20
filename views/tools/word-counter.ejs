@@ -1,0 +1,16 @@
+<% var stats = [['wc-words','Words'],['wc-chars','Characters'],['wc-nospace','No spaces'],['wc-sent','Sentences'],['wc-para','Paragraphs'],['wc-read','Reading time'],['wc-speak','Speaking time']]; %>
+<div class="<%= ui.card %>">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <% stats.forEach(function (s) { %>
+        <div class="rounded-2xl bg-background-light dark:bg-background-dark p-3">
+            <div id="<%= s[0] %>" class="text-xl font-bold text-text-main dark:text-white">0</div>
+            <div class="text-xs text-text-sub dark:text-gray-400"><%= s[1] %></div>
+        </div>
+        <% }) %>
+    </div>
+    <div class="flex items-center justify-between mb-2"><label for="wc-in" class="text-sm font-semibold text-text-main dark:text-white">Your text</label>
+        <button id="wc-clear" type="button" class="<%= ui.ghost %> !h-8 !px-3">Clear</button></div>
+    <textarea id="wc-in" class="<%= ui.area %> !font-sans !h-[40vh]" placeholder="Yahan type ya paste karo..."></textarea>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/word-core.js"></script><script src="/js/tools/word-counter.js"></script>

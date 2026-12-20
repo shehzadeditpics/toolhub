@@ -1,0 +1,13 @@
+<div class="<%= ui.card %>">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+        <button id="uuid-gen" type="button" class="<%= ui.primary %>"><span class="material-symbols-outlined text-base">refresh</span> Generate</button>
+        <button id="uuid-copy" type="button" class="<%= ui.ghost %>"><span class="material-symbols-outlined text-base">content_copy</span> Copy</button>
+        <label class="flex items-center gap-2 text-sm text-text-sub dark:text-gray-400 ml-auto">Count <input id="uuid-n" type="number" min="1" max="500" value="5" class="<%= ui.input %> w-24"></label>
+        <label class="flex items-center gap-2 text-sm text-text-sub dark:text-gray-400"><input id="uuid-upper" type="checkbox" class="size-4 accent-[#f0f010]"> Uppercase</label>
+        <label class="flex items-center gap-2 text-sm text-text-sub dark:text-gray-400"><input id="uuid-nohy" type="checkbox" class="size-4 accent-[#f0f010]"> No hyphens</label>
+    </div>
+    <div id="uuid-status" role="status" aria-live="polite" class="mb-4"></div>
+    <textarea id="uuid-out" class="<%= ui.area %>" readonly spellcheck="false" aria-label="Generated UUIDs"></textarea>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/uuid-core.js"></script><script src="/js/tools/uuid-generator.js"></script>

@@ -1,0 +1,18 @@
+<% var modes = [['upper','UPPERCASE'],['lower','lowercase'],['title','Title Case'],['sentence','Sentence case'],['camel','camelCase'],['pascal','PascalCase'],['snake','snake_case'],['kebab','kebab-case'],['constant','CONSTANT_CASE']]; %>
+<div class="<%= ui.card %>">
+    <div class="flex flex-wrap gap-2 mb-4">
+        <% modes.forEach(function (m) { %><button type="button" data-case="<%= m[0] %>" class="<%= ui.ghost %>"><%= m[1] %></button><% }) %>
+    </div>
+    <div id="case-status" role="status" aria-live="polite" class="mb-4"></div>
+    <div class="grid md:grid-cols-2 gap-4">
+        <div><label for="case-in" class="<%= ui.label %>">Input</label><textarea id="case-in" class="<%= ui.area %>" spellcheck="false"></textarea></div>
+        <div>
+            <div class="flex items-center justify-between mb-2"><label for="case-out" class="text-sm font-semibold text-text-main dark:text-white">Output</label>
+                <span class="flex gap-2"><button id="case-copy" type="button" class="<%= ui.ghost %> !h-8 !px-3"><span class="material-symbols-outlined text-base">content_copy</span> Copy</button>
+                <button id="case-clear" type="button" class="<%= ui.ghost %> !h-8 !px-3">Clear</button></span></div>
+            <textarea id="case-out" class="<%= ui.area %>" readonly spellcheck="false"></textarea>
+        </div>
+    </div>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/case-core.js"></script><script src="/js/tools/case-converter.js"></script>

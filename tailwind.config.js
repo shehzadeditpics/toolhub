@@ -2,7 +2,7 @@
 const toolColors = ["amber", "blue", "cyan", "emerald", "fuchsia", "gray", "green", "indigo", "orange", "pink", "purple", "red", "sky", "slate", "stone", "teal", "violet", "zinc"];
 module.exports = {
   darkMode: 'class',
-  content: ['./views/**/*.ejs', './public/js/**/*.js'],
+  content: ['./views/**/*.ejs', './public/js/**/*.js', './data/**/*.js'],
   // Home page JS runtime pe from-${color}-50 jaisi classes banata hai, isliye safelist zaroori hai
   safelist: [{
     pattern: new RegExp('^(from|to|border|text|bg|shadow)-(' + toolColors.join('|') + ')-(50|100|200|400|500|600|700|900)(/\\d+)?$'),
