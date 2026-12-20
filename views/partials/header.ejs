@@ -1,0 +1,591 @@
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main dark:text-white antialiased selection:bg-primary selection:text-text-main">
+    <div class="relative flex flex-col min-h-screen w-full overflow-x-hidden">
+        <header
+    class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-white/10 bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md">
+    <div
+        class="layout-container max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-20 flex items-center justify-between gap-3 md:gap-4 lg:gap-6">
+        <a href="/" aria-label="<%= site.name %> home" class="flex items-center gap-3 shrink-0 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-center size-12 sm:size-14 rounded-lg overflow-hidden shrink-0">
+                <img src="/images/logo-112.webp" alt="<%= site.name %> Logo" class="w-full h-full object-contain" width="56" height="56">
+            </div>
+            <div class="hidden sm:block text-xl font-bold tracking-tight text-text-main dark:text-white"><%= site.name %></div>
+        </a>
+
+        <!-- Desktop Search Bar -->
+        <div class="hidden md:flex flex-1 items-center justify-center max-w-xl mx-2 lg:mx-6 min-w-[260px]">
+            <div class="relative w-full group" id="desktop-search-wrapper">
+                <div class="relative flex items-center w-full">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-text-sub dark:text-gray-400 group-focus-within:text-primary-strong dark:group-focus-within:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true" data-icon="search"></span>
+                    </div>
+                    <input id="desktop-search-input"
+                        class="block w-full h-11 pl-10 pr-20 text-sm text-text-main dark:text-white bg-[#ecece3] dark:bg-white/[0.07] hover:bg-[#e4e4da] dark:hover:bg-white/[0.1] focus:bg-white dark:focus:bg-[#18181b] rounded-full border border-gray-300/80 dark:border-white/10 focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-text-sub/70 dark:placeholder:text-gray-400 outline-none shadow-xs"
+                        placeholder="Search 46 tools (e.g. 'JSON', 'PDF', 'Resize')..."
+                        type="text"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Search tools"
+                        aria-expanded="false"
+                        aria-controls="desktop-search-results"
+                        aria-autocomplete="list" />
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 gap-1.5">
+                        <!-- Clear Button -->
+                        <button id="desktop-search-clear" type="button" aria-label="Clear search" title="Clear search"
+                            class="hidden size-6 flex items-center justify-center text-text-sub hover:text-text-main dark:text-gray-400 dark:hover:text-white rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true" data-icon="close"></span>
+                        </button>
+                        <!-- Shortcut Badge -->
+                        <kbd id="desktop-search-kbd" class="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-semibold text-text-sub/80 dark:text-gray-400 bg-white/80 dark:bg-zinc-800/80 border border-gray-200 dark:border-zinc-700 rounded-md shadow-xs pointer-events-none transition-opacity">
+                            <span id="desktop-search-modifier">Ctrl</span>&nbsp;K
+                        </kbd>
+                    </div>
+                </div>
+
+                <!-- Search Results Dropdown -->
+                <div id="desktop-search-results"
+                    class="hidden absolute top-full left-0 w-full min-w-[340px] sm:min-w-[480px] lg:min-w-[560px] max-w-[620px] mt-2.5 bg-white/95 dark:bg-[#18181b]/95 backdrop-blur-xl border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl shadow-black/15 dark:shadow-black/60 overflow-hidden z-50">
+                    <!-- Results injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Links and Actions -->
+        <div class="flex items-center gap-2 lg:gap-4 xl:gap-5 shrink-0">
+            <nav class="hidden xl:flex items-center gap-3.5 2xl:gap-5">
+                <a class="text-sm font-medium text-text-main dark:text-gray-200 hover:text-primary transition-colors" href="/">Home</a>
+                <a class="text-sm font-medium text-text-main dark:text-gray-200 hover:text-primary transition-colors whitespace-nowrap" href="/category/image">Image<span class="hidden 2xl:inline"> Tools</span></a>
+                <a class="text-sm font-medium text-text-main dark:text-gray-200 hover:text-primary transition-colors whitespace-nowrap" href="/category/developer">Developer<span class="hidden 2xl:inline"> Tools</span></a>
+                <a class="text-sm font-medium text-text-main dark:text-gray-200 hover:text-primary transition-colors whitespace-nowrap" href="/category/color">Color<span class="hidden 2xl:inline"> Tools</span></a>
+                <a class="text-sm font-medium text-text-main dark:text-gray-200 hover:text-primary transition-colors whitespace-nowrap" href="/category/text">Text<span class="hidden 2xl:inline"> Tools</span></a>
+                <a class="text-sm font-medium text-text-main dark:text-gray-200 hover:text-primary transition-colors whitespace-nowrap" href="/category/pdf">PDF<span class="hidden 2xl:inline"> Tools</span></a>
+                <a class="text-sm font-medium text-text-main dark:text-gray-200 hover:text-primary transition-colors whitespace-nowrap" href="/category/audio">Audio<span class="hidden 2xl:inline"> Tools</span></a>
+                <a class="text-sm font-semibold text-primary-strong dark:text-primary hover:opacity-80 transition-opacity whitespace-nowrap" href="/services">Hire Us</a>
+            </nav>
+            <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme"
+                class="p-2 rounded-full hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white transition-colors">
+                <span aria-hidden="true" class="material-symbols-outlined dark:hidden" data-icon="dark_mode"></span>
+                <span aria-hidden="true" class="material-symbols-outlined hidden dark:block" data-icon="light_mode"></span>
+            </button>
+
+            <button id="mobile-menu-btn" class="xl:hidden p-2 text-text-main dark:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-lg transition-colors" aria-label="Toggle menu"
+                onclick="toggleMobileMenu()">
+                <span class="material-symbols-outlined" aria-hidden="true" data-icon="menu"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu"
+    class="fixed inset-0 z-[100] bg-background-light dark:bg-background-dark transform translate-x-full transition-transform duration-300 xl:hidden flex flex-col">
+    <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-white/10">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center size-8 rounded-md overflow-hidden">
+                <img src="/images/logo-112.webp" alt="<%= site.name %> Logo" class="w-full h-full object-contain" width="32" height="32" loading="lazy">
+            </div>
+            <div class="font-bold text-lg text-text-main dark:text-white">Menu</div>
+        </div>
+        <button id="close-menu-btn"
+            class="p-2 text-text-main dark:text-white hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 rounded-full" aria-label="Close menu">
+            <span class="material-symbols-outlined" aria-hidden="true" data-icon="close"></span>
+        </button>
+    </div>
+
+    <div class="p-4 flex-1 overflow-y-auto">
+        <div class="mb-6 relative" id="mobile-search-wrapper">
+            <div class="relative flex items-center w-full">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-text-sub dark:text-gray-400">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true" data-icon="search"></span>
+                </span>
+                <input class="block w-full h-11 pl-10 pr-10 text-sm text-text-main dark:text-white bg-[#ecece3] dark:bg-white/[0.07] hover:bg-[#e4e4da] dark:hover:bg-white/[0.1] focus:bg-white dark:focus:bg-[#18181b] rounded-2xl border border-gray-300/80 dark:border-white/10 focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-text-sub/70 dark:placeholder:text-gray-400 outline-none"
+                    placeholder="Search 46 tools..." type="text" id="mobile-search-input" autocomplete="off" />
+                <button id="mobile-search-clear" type="button" aria-label="Clear search" title="Clear search"
+                    class="hidden absolute inset-y-0 right-0 my-auto mr-2 size-7 flex items-center justify-center text-text-sub hover:text-text-main dark:text-gray-400 dark:hover:text-white rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true" data-icon="close"></span>
+                </button>
+            </div>
+
+            <!-- Mobile Search Results -->
+            <div id="mobile-search-results"
+                class="hidden absolute top-full left-0 w-full mt-2 bg-white dark:bg-[#18181b] border border-gray-200 dark:border-white/10 rounded-2xl shadow-xl overflow-hidden z-50 max-h-[360px] overflow-y-auto">
+                <!-- Results injected here -->
+            </div>
+        </div>
+
+        <nav class="flex flex-col gap-2">
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/">
+                <span class="material-symbols-outlined text-text-sub" aria-hidden="true" data-icon="home"></span>
+                Home
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/category/image">
+                <span class="material-symbols-outlined text-purple-500" aria-hidden="true" data-icon="image"></span>
+                Image Tools
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/category/developer">
+                <span class="material-symbols-outlined text-blue-500" aria-hidden="true" data-icon="code"></span>
+                Developer Tools
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/category/color">
+                <span class="material-symbols-outlined text-yellow-500" aria-hidden="true" data-icon="palette"></span>
+                Color Tools
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/category/text">
+                <span class="material-symbols-outlined text-emerald-500" aria-hidden="true" data-icon="text_fields"></span>
+                Text & File Tools
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/category/pdf">
+                <span class="material-symbols-outlined text-red-500" aria-hidden="true" data-icon="picture_as_pdf"></span>
+                PDF Tools
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/category/audio">
+                <span class="material-symbols-outlined text-teal-500" aria-hidden="true" data-icon="graphic_eq"></span>
+                Audio Tools
+            </a>
+            <div class="h-px bg-gray-100 dark:bg-white/5 my-2"></div>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/services">
+                <span class="material-symbols-outlined text-primary-strong dark:text-primary" aria-hidden="true" data-icon="rocket_launch"></span>
+                Hire Us
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/privacy-policy">
+                <span class="material-symbols-outlined text-text-sub" aria-hidden="true" data-icon="shield"></span>
+                Privacy Policy
+            </a>
+            <a class="flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-zinc-800 text-text-main dark:text-white font-medium transition-colors"
+                href="/contact">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true" data-icon="mail"></span>
+                Contact
+            </a>
+        </nav>
+    </div>
+</div>
+
+<!-- Hidden Search Index Data -->
+<script id="search-index-data" type="application/json">
+    <%- JSON.stringify(tools) %>
+</script>
+
+<script>
+    // --- Mobile Menu Toggle Logic (Immediate Scope) ---
+    // Define independent of DOMContentLoaded so inline onclick works
+    window.toggleMobileMenu = function () {
+        const mobileMenu = document.getElementById('mobile-menu');
+        const body = document.body;
+
+        if (!mobileMenu) return;
+
+        const isHidden = mobileMenu.classList.contains('translate-x-full');
+        if (isHidden) {
+            mobileMenu.classList.remove('translate-x-full');
+            body.style.overflow = 'hidden'; // Lock scroll
+            setTimeout(function() {
+                const mobileInput = document.getElementById('mobile-search-input');
+                if (mobileInput) mobileInput.focus();
+            }, 150);
+        } else {
+            mobileMenu.classList.add('translate-x-full');
+            body.style.overflow = ''; // Restore scroll
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Close Menu Button Logic
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                window.toggleMobileMenu();
+            });
+        }
+
+        // Close menu when clicking outside
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        document.addEventListener('click', function (e) {
+            if (mobileMenu && !mobileMenu.classList.contains('translate-x-full')) {
+                if (!mobileMenu.contains(e.target) && (!mobileMenuBtn || !mobileMenuBtn.contains(e.target))) {
+                    window.toggleMobileMenu();
+                }
+            }
+        });
+
+        // --- Search Logic & UI Enhancements ---
+        try {
+            const dataElement = document.getElementById('search-index-data');
+            let searchIndex = [];
+            if (dataElement && dataElement.textContent.trim()) {
+                try {
+                    searchIndex = JSON.parse(dataElement.textContent);
+                } catch (jsonErr) {
+                    console.error('Failed to parse search index:', jsonErr);
+                }
+            }
+
+            // Keyboard shortcut indicator modifier (Mac: ⌘, others: Ctrl)
+            const isMac = typeof navigator !== 'undefined' && /Mac|iPod|iPhone|iPad/.test(navigator.platform);
+            const modifierEl = document.getElementById('desktop-search-modifier');
+            if (modifierEl && isMac) {
+                modifierEl.textContent = '⌘';
+            }
+
+            // HTML entity escaper
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            // Highlight matching substrings safely
+            function highlightMatch(text, query) {
+                if (!text) return '';
+                if (!query) return escapeHtml(text);
+                const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp('(' + escaped + ')', 'gi');
+                return escapeHtml(text).replace(regex, '<mark class="bg-primary/40 dark:bg-primary/30 text-text-main dark:text-white font-bold rounded-xs px-0.5">$1</mark>');
+            }
+
+            // Card-matching per-tool color palette (exact same gradient, border, text, and badge as on the homepage cards)
+            function getToolStyles(tool) {
+                const color = (tool && tool.color) ? tool.color.toLowerCase() : 'blue';
+                return {
+                    iconClass: 'bg-gradient-to-br from-' + color + '-50 to-' + color + '-100/50 dark:from-' + color + '-900/30 dark:to-' + color + '-900/10 border border-' + color + '-200/50 dark:border-' + color + '-700/30 text-' + color + '-600 dark:text-' + color + '-400',
+                    badgeClass: 'bg-' + color + '-50 dark:bg-' + color + '-900/30 text-' + color + '-700 dark:text-' + color + '-300 border border-' + color + '-200/60 dark:border-' + color + '-700/30'
+                };
+            }
+
+            // Smart relevance ranking
+            function rankMatches(query, list) {
+                const q = query.toLowerCase().trim();
+                if (!q) return [];
+
+                const scored = [];
+                for (let i = 0; i < list.length; i++) {
+                    const t = list[i];
+                    const name = (t.name || '').toLowerCase();
+                    const slug = (t.slug || '').toLowerCase();
+                    const desc = (t.description || '').toLowerCase();
+                    const cat = (t.category || '').toLowerCase();
+
+                    let score = 0;
+                    if (slug === q || name === q) score += 300;
+                    else if (slug.startsWith(q) || name.startsWith(q)) score += 150;
+                    else if (name.split(/\s+/).some(w => w.startsWith(q))) score += 100;
+                    else if (name.includes(q)) score += 60;
+                    else if (slug.includes(q)) score += 50;
+                    else if (cat.includes(q)) score += 35;
+                    else if (desc.includes(q)) score += 15;
+
+                    if (score > 0) {
+                        scored.push({ tool: t, score: score });
+                    }
+                }
+
+                scored.sort((a, b) => b.score - a.score);
+                return scored.slice(0, 7).map(item => item.tool);
+            }
+
+            function setupLiveSearch(inputId, resultsId, clearBtnId, isMobile) {
+                const input = document.getElementById(inputId);
+                const resultsContainer = document.getElementById(resultsId);
+                const clearBtn = document.getElementById(clearBtnId);
+
+                if (!input || !resultsContainer) return;
+
+                let currentMatches = [];
+                let selectedIndex = -1;
+
+                function updateSelection() {
+                    const items = resultsContainer.querySelectorAll('.search-result-item');
+                    items.forEach((item, idx) => {
+                        if (idx === selectedIndex) {
+                            item.classList.add('bg-primary/20', 'dark:bg-white/10', 'ring-1', 'ring-primary/40', 'dark:ring-white/20');
+                            item.classList.remove('hover:bg-gray-100/80', 'dark:hover:bg-white/[0.06]');
+                            item.setAttribute('aria-selected', 'true');
+                            item.scrollIntoView({ block: 'nearest' });
+                        } else {
+                            item.classList.remove('bg-primary/20', 'dark:bg-white/10', 'ring-1', 'ring-primary/40', 'dark:ring-white/20');
+                            item.classList.add('hover:bg-gray-100/80', 'dark:hover:bg-white/[0.06]');
+                            item.setAttribute('aria-selected', 'false');
+                        }
+                    });
+                }
+
+                function renderResults(query) {
+                    if (currentMatches.length > 0) {
+                        const itemsHtml = currentMatches.map((tool, idx) => {
+                            const styles = getToolStyles(tool);
+                            return `
+                                <a href="/tools/${tool.slug}"
+                                   role="option"
+                                   aria-selected="${idx === selectedIndex}"
+                                   data-index="${idx}"
+                                   class="search-result-item flex items-center gap-3.5 p-2.5 sm:px-3.5 sm:py-3 rounded-xl transition-all duration-150 group cursor-pointer ${idx === selectedIndex ? 'bg-primary/20 dark:bg-white/10 ring-1 ring-primary/40 dark:ring-white/20' : 'hover:bg-gray-100/80 dark:hover:bg-white/[0.06]'}">
+                                    <div class="flex items-center justify-center size-10 rounded-full ${styles.iconClass} shrink-0 shadow-xs transition-transform group-hover:scale-110">
+                                        <span class="material-symbols-outlined text-[20px] drop-shadow-sm">${tool.icon || 'apps'}</span>
+                                    </div>
+                                    <div class="flex flex-col min-w-0 flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-sm font-bold text-text-main dark:text-white truncate">${highlightMatch(tool.name, query)}</span>
+                                            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md ${styles.badgeClass} shrink-0">${tool.category || 'Tool'}</span>
+                                        </div>
+                                        <p class="text-xs text-text-sub dark:text-gray-400 line-clamp-1 truncate mt-0.5">${highlightMatch(tool.description, query)}</p>
+                                    </div>
+                                    <div class="flex items-center text-text-sub/40 group-hover:text-primary-strong dark:group-hover:text-primary transition-colors shrink-0">
+                                        <span class="material-symbols-outlined text-lg group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                                    </div>
+                                </a>
+                            `;
+                        }).join('');
+
+                        resultsContainer.innerHTML = `
+                            <div class="flex items-center justify-between px-4 py-2.5 border-b border-gray-100 dark:border-zinc-800 bg-gray-50/50 dark:bg-white/[0.02] text-xs font-semibold text-text-sub dark:text-gray-400">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-sm text-primary-strong dark:text-primary">apps</span>
+                                    Matching Tools
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-primary/20 text-text-main dark:text-white font-bold text-[11px]">${currentMatches.length} found</span>
+                            </div>
+                            <div class="p-1.5 space-y-0.5 max-h-[360px] overflow-y-auto" role="listbox">
+                                ${itemsHtml}
+                            </div>
+                            <div class="flex items-center justify-between px-4 py-2 border-t border-gray-100 dark:border-zinc-800 bg-gray-50/70 dark:bg-zinc-900/50 text-[11px] text-text-sub dark:text-gray-400">
+                                <div class="hidden sm:flex items-center gap-3">
+                                    <span class="inline-flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded shadow-2xs font-mono text-[10px]">↑</kbd><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded shadow-2xs font-mono text-[10px]">↓</kbd> navigate</span>
+                                    <span class="inline-flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded shadow-2xs font-mono text-[10px]">↵</kbd> select</span>
+                                    <span class="inline-flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded shadow-2xs font-mono text-[10px]">esc</kbd> close</span>
+                                </div>
+                                <a href="/tools" class="ml-auto inline-flex items-center gap-1 font-semibold text-primary-strong dark:text-primary hover:underline">
+                                    View all tools (${searchIndex.length}) <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                                </a>
+                            </div>
+                        `;
+
+                        // Add mouse hover sync
+                        const renderedItems = resultsContainer.querySelectorAll('.search-result-item');
+                        renderedItems.forEach((el, idx) => {
+                            el.addEventListener('mouseenter', () => {
+                                selectedIndex = idx;
+                                updateSelection();
+                            });
+                        });
+
+                        resultsContainer.classList.remove('hidden');
+                        input.setAttribute('aria-expanded', 'true');
+                    } else {
+                        // Empty State with suggestions
+                        resultsContainer.innerHTML = `
+                            <div class="p-6 text-center">
+                                <div class="size-12 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center mx-auto mb-3 text-text-sub dark:text-gray-400">
+                                    <span class="material-symbols-outlined text-2xl">search_off</span>
+                                </div>
+                                <h3 class="text-sm font-bold text-text-main dark:text-white mb-1">No tools matching "${escapeHtml(query)}"</h3>
+                                <p class="text-xs text-text-sub dark:text-gray-400 mb-4">Try checking spelling or jump to a popular utility:</p>
+                                <div class="flex flex-wrap items-center justify-center gap-1.5">
+                                    <button type="button" class="search-suggestion-chip px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 hover:bg-primary/20 dark:bg-white/5 dark:hover:bg-white/10 text-text-main dark:text-gray-200 border border-gray-200 dark:border-white/10 transition-colors" data-slug="pdf-editor">PDF Editor</button>
+                                    <button type="button" class="search-suggestion-chip px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 hover:bg-primary/20 dark:bg-white/5 dark:hover:bg-white/10 text-text-main dark:text-gray-200 border border-gray-200 dark:border-white/10 transition-colors" data-slug="bg-remover">Background Remover</button>
+                                    <button type="button" class="search-suggestion-chip px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 hover:bg-primary/20 dark:bg-white/5 dark:hover:bg-white/10 text-text-main dark:text-gray-200 border border-gray-200 dark:border-white/10 transition-colors" data-slug="image-compressor">Image Compressor</button>
+                                    <button type="button" class="search-suggestion-chip px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 hover:bg-primary/20 dark:bg-white/5 dark:hover:bg-white/10 text-text-main dark:text-gray-200 border border-gray-200 dark:border-white/10 transition-colors" data-slug="json-formatter">JSON Formatter</button>
+                                </div>
+                            </div>
+                        `;
+
+                        const chips = resultsContainer.querySelectorAll('.search-suggestion-chip');
+                        chips.forEach(chip => {
+                            chip.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                const slug = chip.dataset.slug;
+                                if (slug) window.location.href = '/tools/' + slug;
+                            });
+                        });
+
+                        resultsContainer.classList.remove('hidden');
+                        input.setAttribute('aria-expanded', 'true');
+                    }
+                }
+
+                const kbdEl = !isMobile ? document.getElementById('desktop-search-kbd') : null;
+
+                input.addEventListener('input', function (e) {
+                    const query = e.target.value.trim();
+
+                    if (query.length > 0) {
+                        if (clearBtn) clearBtn.classList.remove('hidden');
+                        if (kbdEl) kbdEl.classList.add('hidden');
+                    } else {
+                        if (clearBtn) clearBtn.classList.add('hidden');
+                        if (kbdEl) kbdEl.classList.remove('hidden');
+                    }
+
+                    if (query.length === 0) {
+                        resultsContainer.classList.add('hidden');
+                        resultsContainer.innerHTML = '';
+                        input.setAttribute('aria-expanded', 'false');
+                        currentMatches = [];
+                        selectedIndex = -1;
+                        return;
+                    }
+
+                    currentMatches = rankMatches(query, searchIndex);
+                    selectedIndex = -1;
+                    renderResults(query);
+                });
+
+                input.addEventListener('keydown', function (e) {
+                    if (resultsContainer.classList.contains('hidden')) {
+                        if (e.key === 'ArrowDown' && input.value.trim().length > 0) {
+                            e.preventDefault();
+                            currentMatches = rankMatches(input.value.trim(), searchIndex);
+                            renderResults(input.value.trim());
+                        }
+                        return;
+                    }
+
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        if (currentMatches.length === 0) return;
+                        selectedIndex = (selectedIndex + 1) % currentMatches.length;
+                        updateSelection();
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        if (currentMatches.length === 0) return;
+                        selectedIndex = (selectedIndex - 1 + currentMatches.length) % currentMatches.length;
+                        updateSelection();
+                    } else if (e.key === 'Enter') {
+                        if (currentMatches.length > 0) {
+                            e.preventDefault();
+                            const target = selectedIndex >= 0 ? currentMatches[selectedIndex] : currentMatches[0];
+                            if (target && target.slug) {
+                                window.location.href = '/tools/' + target.slug;
+                            }
+                        }
+                    } else if (e.key === 'Escape') {
+                        resultsContainer.classList.add('hidden');
+                        input.setAttribute('aria-expanded', 'false');
+                        input.blur();
+                    }
+                });
+
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        input.value = '';
+                        clearBtn.classList.add('hidden');
+                        if (kbdEl) kbdEl.classList.remove('hidden');
+                        resultsContainer.classList.add('hidden');
+                        resultsContainer.innerHTML = '';
+                        input.setAttribute('aria-expanded', 'false');
+                        currentMatches = [];
+                        selectedIndex = -1;
+                        input.focus();
+                    });
+                }
+
+                document.addEventListener('click', function (e) {
+                    if (!input.contains(e.target) && !resultsContainer.contains(e.target) && (!clearBtn || !clearBtn.contains(e.target))) {
+                        resultsContainer.classList.add('hidden');
+                        input.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                input.addEventListener('focus', function () {
+                    if (input.value.trim().length > 0) {
+                        currentMatches = rankMatches(input.value.trim(), searchIndex);
+                        renderResults(input.value.trim());
+                    }
+                });
+            }
+
+            setupLiveSearch('desktop-search-input', 'desktop-search-results', 'desktop-search-clear', false);
+            setupLiveSearch('mobile-search-input', 'mobile-search-results', 'mobile-search-clear', true);
+
+            // Global shortcut handler (Ctrl+K or ⌘K, or '/' key)
+            document.addEventListener('keydown', function (e) {
+                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+                const isTyping = activeTag === 'input' || activeTag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable);
+
+                if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    const desktopInput = document.getElementById('desktop-search-input');
+                    const desktopWrapper = document.getElementById('desktop-search-wrapper');
+                    if (desktopInput && desktopWrapper && desktopWrapper.offsetParent !== null) {
+                        desktopInput.focus();
+                        desktopInput.select();
+                    } else {
+                        window.toggleMobileMenu();
+                    }
+                } else if (e.key === '/' && !isTyping) {
+                    e.preventDefault();
+                    const desktopInput = document.getElementById('desktop-search-input');
+                    const desktopWrapper = document.getElementById('desktop-search-wrapper');
+                    if (desktopInput && desktopWrapper && desktopWrapper.offsetParent !== null) {
+                        desktopInput.focus();
+                        desktopInput.select();
+                    } else {
+                        window.toggleMobileMenu();
+                    }
+                }
+            });
+
+        } catch (err) {
+            console.error('Error in Search Logic:', err);
+        }
+
+        // --- Recently Used Tools Tracker ---
+        try {
+            function trackRecentTool(slug) {
+                if (!slug) return;
+                try {
+                    var key = 'tw_recent_tools';
+                    var list = JSON.parse(localStorage.getItem(key) || '[]');
+                    list = list.filter(function(s) { return s !== slug; });
+                    list.unshift(slug);
+                    if (list.length > 8) list = list.slice(0, 8);
+                    localStorage.setItem(key, JSON.stringify(list));
+                    window.dispatchEvent(new CustomEvent('tw:recent-updated', { detail: { slug: slug, list: list } }));
+                } catch (e) { /* storage blocked */ }
+            }
+
+            window.__twTrackRecentTool = trackRecentTool;
+
+            // Track if current route is a tool page
+            var path = window.location.pathname;
+            var pathMatch = path.match(/^\/tools\/([a-zA-Z0-9_-]+)/);
+            if (pathMatch && pathMatch[1]) {
+                trackRecentTool(pathMatch[1]);
+            } else if (path === '/pdf-editor' || path === '/pdf-editor/') {
+                trackRecentTool('pdf-editor');
+            }
+
+            // Track clicks on tool links across the site
+            document.addEventListener('click', function(e) {
+                var anchor = e.target.closest('a[href*="/tools/"], a[href="/pdf-editor"], a[href="/pdf-editor/"]');
+                if (anchor) {
+                    var href = anchor.getAttribute('href') || '';
+                    var m = href.match(/\/tools\/([a-zA-Z0-9_-]+)/);
+                    if (m && m[1]) {
+                        trackRecentTool(m[1]);
+                    } else if (href === '/pdf-editor' || href === '/pdf-editor/') {
+                        trackRecentTool('pdf-editor');
+                    }
+                }
+            });
+        } catch (trackerErr) {
+            console.error('Error in Recent Tools Tracker:', trackerErr);
+        }
+    });
+</script>
+
+<!-- Desktop Left & Right Sidebar Ad Placements (Active only on >=1200px viewports when configured) -->
+

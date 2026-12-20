@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+<!-- ============================================================================
+     CONSENT MODE v2 — DEFAULTS (must run BEFORE gtag.js config and AdSense).
+     ----------------------------------------------------------------------------
+     We default ad/analytics storage to "denied" so no advertising or analytics
+     cookies are set until the visitor makes a choice in the cookie banner
+     (see public/js/consent.js + partials/privacy-popup.ejs). If a returning
+     visitor already granted consent, we read it from localStorage and upgrade the
+     defaults synchronously here, so analytics/ads work immediately on their next
+     visit. `wait_for_update` gives the banner a brief window to respond.
+
+     This is real, working Consent Mode — NOT a placeholder. The only thing added
+     AFTER AdSense approval is the Funding Choices loader (see the TODO further
+     down in this file and "Manual AdSense Steps After Approval").
+     ============================================================================ -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  // Read any previously stored choice (set by the cookie banner).
+  var __twConsent = 'unset';
+  try { __twConsent = localStorage.getItem('tw_consent_v1') || 'unset'; } catch (e) {}
+
+  var __granted = __twConsent === 'granted';
+  gtag('consent', 'default', {
+    'ad_storage':         __granted ? 'granted' : 'denied',
+    'ad_user_data':       __granted ? 'granted' : 'denied',
+    'ad_personalization': __granted ? 'granted' : 'denied',
+    'analytics_storage':  __granted ? 'granted' : 'denied',
+    'wait_for_update': 500
+  });
+  // Pass the stored signal to the banner script without re-reading storage.
+  window.__twConsentState = __twConsent;
+</script>
+
+<!-- Google tag (gtag.js) -->
+<% if (site.gaId) { %><script async src="https://www.googletagmanager.com/gtag/js?id=<%= site.gaId %>"></script><% } %>
+<script>
+  gtag('js', new Date());
+  <% if (site.gaId) { %>gtag('config', '<%= site.gaId %>');<% } %>
+</script>
+
+<!-- Cookie-consent banner controller (Consent Mode v2 update bridge). -->
+<script src="/js/consent.js" defer></script>
+
+
+
+    <!-- Essential Meta Tags -->
+    <title><%= site.name %>: Free Online PDF, Image &amp; Developer Tools</title>
+    <meta name="description" content="<%= site.name %> has 46 free online tools to edit and merge PDFs, compress images, convert HTML to Flutter and more. No upload, no sign-up.">
+    <link rel="canonical" href="<%= site.url %>">
+    
+            <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+            
+
+                <!-- Favicon -->
+                <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=5">
+                <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon-512.png?v=5">
+                <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+                <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=5">
+                <link rel="manifest" href="/site.webmanifest">
+                <meta name="theme-color" content="#f0f010">
+                <meta name="application-name" content="<%= site.name %>">
+                <meta name="apple-mobile-web-app-title" content="<%= site.name %>">
+
+                <!-- Open Graph / Facebook -->
+                <meta property="og:type" content="website">
+                <meta property="og:locale" content="en_US">
+                <meta property="og:url" content="<%= site.url %>">
+                <meta property="og:title" content="<%= site.name %>: Free Online PDF, Image &amp; Developer Tools">
+                <meta property="og:description" content="<%= site.name %> has 46 free online tools to edit and merge PDFs, compress images, convert HTML to Flutter and more. No upload, no sign-up.">
+                <meta property="og:image" content="<%= site.url %>/images/og-image.png">
+                <meta property="og:image:secure_url" content="<%= site.url %>/images/og-image.png">
+                <meta property="og:image:type" content="image/png">
+                <meta property="og:image:width" content="1200">
+                <meta property="og:image:height" content="630">
+                <meta property="og:image:alt" content="<%= site.name %> — Free Online Developer &amp; Design Tools">
+                <meta property="og:site_name" content="<%= site.name %>">
+
+                <!-- Twitter -->
+                <meta name="twitter:card" content="summary_large_image">
+                <meta name="twitter:url" content="<%= site.url %>">
+                <meta name="twitter:title" content="<%= site.name %>: Free Online PDF, Image &amp; Developer Tools">
+                <meta name="twitter:description" content="<%= site.name %> has 46 free online tools to edit and merge PDFs, compress images, convert HTML to Flutter and more. No upload, no sign-up.">
+                <meta name="twitter:image" content="<%= site.url %>/images/og-image.png">
+                <meta name="twitter:image:alt" content="<%= site.name %> — Free Online Developer &amp; Design Tools">
+
+                <!-- WebSite Schema (primary signal for Google site name) -->
+                <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "<%= site.url %>/#website",
+        "name": "<%= site.name %>",
+        "alternateName": ["<%= site.name %>"],
+        "url": "<%= site.url %>",
+        "description": "Access a collection of free, high-performance online tools for developers and designers. Image tools, code formatters, converters, and more. No downloads needed, privacy-focused.",
+        "inLanguage": "en",
+        "publisher": {
+            "@type": "Organization",
+            "@id": "<%= site.url %>/#organization",
+            "name": "<%= site.name %>",
+            "url": "<%= site.url %>",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "<%= site.url %>/images/favicon-192.png",
+                "width": 192,
+                "height": 192
+            },
+            "sameAs": <%- JSON.stringify(Object.values(site.social).filter(Boolean)) %>,
+            "email": "<%= site.email %>",
+            "founder": {
+                "@type": "Person",
+                "name": "<%= site.author %>",
+                "sameAs": []
+            }
+        }
+    }
+    </script>
+
+                <!-- Organization Schema (brand entity). Same @id as the WebSite publisher above,
+                     so Google reads both as one entity. sameAs = the official profiles in
+                     data/site.js (a GitHub profile would go there too if the site gets one). -->
+                <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","@id":"<%= site.url %>/#organization","name":"<%= site.name %>","url":"<%= site.url %>","logo":"<%= site.url %>/images/favicon-512.png","sameAs":<%- JSON.stringify(Object.values(site.social).filter(Boolean)) %>}
+    </script>
+
+                
+                    <!-- Page-specific Schema (SoftwareApplication / CollectionPage) -->
+                    <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"WebPage","name":"<%= site.name %> — Free Online Browser Tools for Developers & Designers","url":"<%= site.url %>","description":"Access 46 free client-side browser tools for developers, designers, and creators: PDF editing, image conversion, code formatting, color generation, and text manipulation with zero server uploads.","isPartOf":{"@type":"WebSite","name":"<%= site.name %>","url":"<%= site.url %>"},"about":[{"@type":"Thing","name":"PDF Utilities"},{"@type":"Thing","name":"Image Conversion & Compression"},{"@type":"Thing","name":"Web Development Tools"},{"@type":"Thing","name":"WebAssembly"}],"dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"<%= site.name %>","url":"<%= site.url %>","logo":{"@type":"ImageObject","url":"<%= site.url %>/images/favicon-192.png","width":192,"height":192},"founder":{"@type":"Person","name":"<%= site.author %>"},"sameAs":<%- JSON.stringify(Object.values(site.social).filter(Boolean)) %>,"contactPoint":{"@type":"ContactPoint","email":"<%= site.email %>","contactType":"customer support","url":"<%= site.url %>/contact"}}}
+        </script>
+                    
+
+                        
+
+                                
+                                    <!-- BreadcrumbList Schema -->
+                                    <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"<%= site.url %>"}]}
+        </script>
+                                    
+
+                                        
+
+                                                
+                                                    <!-- FAQPage Schema -->
+                                                    <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is <%= site.name %> and how does it work?","acceptedAnswer":{"@type":"Answer","text":"<%= site.name %> is a free, privacy-first online toolbox offering 46 browser-based utilities for developers, designers, writers, and creators. All operations—including PDF editing, image compression, format conversion, and code generation—execute directly inside your web browser using WebAssembly and modern browser APIs, ensuring your files never leave your device."}},{"@type":"Question","name":"Are my files or data ever uploaded to your servers?","acceptedAnswer":{"@type":"Answer","text":"No. <%= site.name %> operates 100% on-device (client-side). When you edit PDFs, convert images, format JSON, or process text, all data remains in your local browser memory. Files are never transmitted, stored, logged, or viewed by anyone."}},{"@type":"Question","name":"Is <%= site.name %> completely free with no usage limits?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every utility on <%= site.name %> is 100% free with no account creation, no sign-ups, no usage caps, and no watermark stamps on your exported documents and images."}},{"@type":"Question","name":"Why are client-side WebAssembly tools better than cloud converters?","acceptedAnswer":{"@type":"Answer","text":"Client-side tools leverage your local CPU and GPU through WebAssembly for near-instant execution without upload or download wait times. They protect sensitive files from cloud storage vulnerabilities, eliminate queue delays, and allow tools to continue functioning offline once loaded."}},{"@type":"Question","name":"What categories of tools are available on <%= site.name %>?","acceptedAnswer":{"@type":"Answer","text":"<%= site.name %> offers 46 free tools across 7 categories: Image Tools (AI Background Remover, Image Format Converter, Image Compressor, Image Resizer, Image Color Extractor, Image Crop Tool, Image to Base64, Image DPI Changer, AI Image Detector, Passport Photo Maker); Developer Tools (Excel to JSON, CSV to Excel, Excel ⇄ XML Converter, JSON Formatter, JSON to Dart, HTML to Flutter, Flutter to HTML, HTML to Lottie Converter, CSS Minifier & Beautifier, Regex Tester & Debugger, UUID Generator, Base64 to Text Converter, Markdown to HTML Converter); Color & Design Tools (Color Picker, Gradient Generator, Text Contrast Checker, OKLCH Color Picker); Text & File Tools (Word Counter, Case Converter, Lorem Ipsum Generator, File Size Calculator); QR & Barcode Tools (QR Code Generator, Barcode Generator, QR & Barcode Scanner); PDF Tools (Browser PDF Editor, Merge PDF, Split PDF, Compress PDF, Flatten PDF, PDF Header & Footer, Flipkart & Meesho Label Crop, PDF to JPG, PDF to Text, JPG to PDF); Audio Tools (Audio Trimmer, Text to Speech)."}},{"@type":"Question","name":"Can I use <%= site.name %> without an active internet connection?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because computations run locally in your browser, once a tool's web page has loaded and cached, core functions work offline without requiring an active internet connection."}}]}
+        </script>
+                                                    
+
+    <meta name="google-site-verification" content="wCijmKCau3N09d45pCMVpmdkCTx42-FoI-jaPehTZpw" />
+
+    <script>
+        // Set theme BEFORE first paint to prevent any flash of the wrong theme (FOUC).
+        // This runs synchronously in <head>; theme.js later only handles the toggle.
+        (function () {
+            var dark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            var el = document.documentElement;
+            el.classList.toggle('dark', dark);
+            el.classList.toggle('light', !dark);
+        })();
+    </script>
+    <!-- Font Preconnect for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Body font (Spline Sans): preload + non-render-blocking. FOUT on body text is
+         acceptable and keeps FCP fast; it is not the icon-flash issue. -->
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'" />
+    <!-- Material Symbols icon font: loaded RENDER-BLOCKING (not deferred) so the
+         .material-symbols-outlined class and @font-face are applied on the very first
+         paint. Otherwise the ligature spans render their raw text (e.g. "search",
+         "home", "menu") until the deferred CSS arrives — that was the icon-name flash.
+         display=block keeps the glyph area invisible (never the icon name) while the
+         font downloads, then swaps in the icon. preconnect above + preload keep it fast.
+         The URL is a subset of only the icons we use (~65 KB, not ~1.1 MB): run
+         `node generate-icon-subset.js` after adding a new icon. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&amp;icon_names=accessibility,account_tree,ad,add,add_box,add_photo_alternate,adjust,air,align_vertical_bottom,align_vertical_top,all_inclusive,analytics,anchor,android,animation,api,apps,architecture,arrow_downward,arrow_forward,arrow_selector_tool,arrow_upward,article,aspect_ratio,attach_money,attachment,audio_file,auto_awesome,auto_fix_high,autorenew,badge,barcode,block,blur_linear,blur_on,bolt,book,bookmark_added,box,broken_image,brush,bug_report,build,business,cached,calculate,call,call_split,camera,cancel,card_giftcard,cards,cases,category,chat,check,check_circle,chevron_left,chevron_right,chips,circle,circles,class,clear,close,cloud,cloud_off,cloud_upload,code,code_off,colorize,colors,comment,compare,compare_arrows,compress,contact_page,content_copy,content_cut,content_paste,contrast,cookie,counter_1,create,crop,crop_free,crop_portrait,crop_square,css,csv,cut,dangerous,dark_mode,dashboard,dashboard_customize,data_object,database,dataset,delete,delete_sweep,description,deselect,details,devices,diamond,directions_bike,directions_car,directions_transit,docs,document_scanner,done,download,downloading,drafts,drag_indicator,draw,dropdown,edit,edit_document,edit_note,email,enable,encrypted,enhanced_encryption,equal,error,event,exclamation,expand,expand_less,expand_more,experiment,exposure,face,fact_check,favorite,file_download,file_export,file_present,files,filter,filter_1,filter_alt,find_replace,fingerprint,fit_page,flip,floor,flutter,folder,folder_zip,forest,format_align_center,format_align_left,format_align_right,format_bold,format_color_fill,format_color_text,format_italic,format_list_numbered,format_paint,format_underlined,foundation,fullscreen,function,gavel,gif,grade,gradient,graphic_eq,grid_on,grid_view,group,groups,handshake,height,help,hide,high_quality,highlight,history,history_toggle_off,home,horizontal_rule,host,hourglass_empty,html,http,https,iframe,image,image_not_supported,image_search,imagesmode,info,ink_eraser,ink_highlighter,input,inventory_2,ios,javascript,join,keep,key,keyboard,keyboard_arrow_down,keyboard_arrow_up,label,landscape,language,layers,layers_clear,library_add,license,light,light_mode,lightbulb,link,list,list_alt,lists,local_shipping,location_on,lock,login,looks,loop,lowercase,mail,map,margin,markdown,masks,maximize,memory,menu,merge,message,mobile,mode,money_off,monitor_weight,more,move,music_note,navigation,near_me,neurology,no_accounts,note,note_add,notes,numbers,ods,offline_bolt,opacity,open_in_new,open_with,orbit,output,pace,package,padding,pages,palette,passport,password,pattern,pause,pause_circle,payment,payments,pending,people,percent,person,pets,phone,phone_iphone,photo,photo_camera,photo_library,photo_size_select_large,picture_as_pdf,pie_chart,pin,pin_drop,pinch,play_arrow,play_circle,policy,polyline,portrait,post,preview,price_check,print,privacy,privacy_tip,problem,progress_activity,psychology,public,qr_code_2,qr_code_scanner,queue,quiz,radio,radio_button_unchecked,record_voice_over,rectangle,redo,refresh,remove,reorder,repeat,replay,report,resize,restart_alt,restore,restore_page,resume,rocket_launch,rotate_90_degrees_cw,rotate_left,rotate_right,rowing,rule,save,savings,scale,scan,scene,schedule,schema,score,screen_rotation_alt,screenshot_monitor,script,search,search_off,security,select,select_all,send,serif,settings,shadow,shapes,share,shield,shift,shop,shopping_bag,shopping_cart,show_chart,shuffle,signature,skeleton,smart_toy,smartphone,sms,source,space_bar,speed,spellcheck,sprint,square,stack,stacks,star,star_border,start,step,steps,sticker,sticky_note_2,stop,storage,store,storefront,straight,straighten,strikethrough_s,style,subject,subscriptions,support,support_agent,swap_horiz,swap_vert,sweep,switch,sync_alt,tab,table,table_chart,table_view,tablet,tabs,tag,target,text_fields,text_snippet,thumbnail_bar,timeline,timer,title,toast,today,toolbar,tooltip,touch_app,train,transform,translate,travel_explore,trending_flat,trending_up,trip,try,tune,undo,unfold_more,unpublished,update,upload,upload_file,uppercase,variables,verified,verified_user,vertical_align_bottom,vertical_align_top,vertical_split,videocam,videocam_off,view_agenda,view_column,view_list,visibility,visibility_off,volume_up,vpn_key,warning,watch,web,weight,widgets,width,wifi,wifi_off,window,work,workflow,zoom_in,zoom_out&amp;display=block" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&amp;icon_names=accessibility,account_tree,ad,add,add_box,add_photo_alternate,adjust,air,align_vertical_bottom,align_vertical_top,all_inclusive,analytics,anchor,android,animation,api,apps,architecture,arrow_downward,arrow_forward,arrow_selector_tool,arrow_upward,article,aspect_ratio,attach_money,attachment,audio_file,auto_awesome,auto_fix_high,autorenew,badge,barcode,block,blur_linear,blur_on,bolt,book,bookmark_added,box,broken_image,brush,bug_report,build,business,cached,calculate,call,call_split,camera,cancel,card_giftcard,cards,cases,category,chat,check,check_circle,chevron_left,chevron_right,chips,circle,circles,class,clear,close,cloud,cloud_off,cloud_upload,code,code_off,colorize,colors,comment,compare,compare_arrows,compress,contact_page,content_copy,content_cut,content_paste,contrast,cookie,counter_1,create,crop,crop_free,crop_portrait,crop_square,css,csv,cut,dangerous,dark_mode,dashboard,dashboard_customize,data_object,database,dataset,delete,delete_sweep,description,deselect,details,devices,diamond,directions_bike,directions_car,directions_transit,docs,document_scanner,done,download,downloading,drafts,drag_indicator,draw,dropdown,edit,edit_document,edit_note,email,enable,encrypted,enhanced_encryption,equal,error,event,exclamation,expand,expand_less,expand_more,experiment,exposure,face,fact_check,favorite,file_download,file_export,file_present,files,filter,filter_1,filter_alt,find_replace,fingerprint,fit_page,flip,floor,flutter,folder,folder_zip,forest,format_align_center,format_align_left,format_align_right,format_bold,format_color_fill,format_color_text,format_italic,format_list_numbered,format_paint,format_underlined,foundation,fullscreen,function,gavel,gif,grade,gradient,graphic_eq,grid_on,grid_view,group,groups,handshake,height,help,hide,high_quality,highlight,history,history_toggle_off,home,horizontal_rule,host,hourglass_empty,html,http,https,iframe,image,image_not_supported,image_search,imagesmode,info,ink_eraser,ink_highlighter,input,inventory_2,ios,javascript,join,keep,key,keyboard,keyboard_arrow_down,keyboard_arrow_up,label,landscape,language,layers,layers_clear,library_add,license,light,light_mode,lightbulb,link,list,list_alt,lists,local_shipping,location_on,lock,login,looks,loop,lowercase,mail,map,margin,markdown,masks,maximize,memory,menu,merge,message,mobile,mode,money_off,monitor_weight,more,move,music_note,navigation,near_me,neurology,no_accounts,note,note_add,notes,numbers,ods,offline_bolt,opacity,open_in_new,open_with,orbit,output,pace,package,padding,pages,palette,passport,password,pattern,pause,pause_circle,payment,payments,pending,people,percent,person,pets,phone,phone_iphone,photo,photo_camera,photo_library,photo_size_select_large,picture_as_pdf,pie_chart,pin,pin_drop,pinch,play_arrow,play_circle,policy,polyline,portrait,post,preview,price_check,print,privacy,privacy_tip,problem,progress_activity,psychology,public,qr_code_2,qr_code_scanner,queue,quiz,radio,radio_button_unchecked,record_voice_over,rectangle,redo,refresh,remove,reorder,repeat,replay,report,resize,restart_alt,restore,restore_page,resume,rocket_launch,rotate_90_degrees_cw,rotate_left,rotate_right,rowing,rule,save,savings,scale,scan,scene,schedule,schema,score,screen_rotation_alt,screenshot_monitor,script,search,search_off,security,select,select_all,send,serif,settings,shadow,shapes,share,shield,shift,shop,shopping_bag,shopping_cart,show_chart,shuffle,signature,skeleton,smart_toy,smartphone,sms,source,space_bar,speed,spellcheck,sprint,square,stack,stacks,star,star_border,start,step,steps,sticker,sticky_note_2,stop,storage,store,storefront,straight,straighten,strikethrough_s,style,subject,subscriptions,support,support_agent,swap_horiz,swap_vert,sweep,switch,sync_alt,tab,table,table_chart,table_view,tablet,tabs,tag,target,text_fields,text_snippet,thumbnail_bar,timeline,timer,title,toast,today,toolbar,tooltip,touch_app,train,transform,translate,travel_explore,trending_flat,trending_up,trip,try,tune,undo,unfold_more,unpublished,update,upload,upload_file,uppercase,variables,verified,verified_user,vertical_align_bottom,vertical_align_top,vertical_split,videocam,videocam_off,view_agenda,view_column,view_list,visibility,visibility_off,volume_up,vpn_key,warning,watch,web,weight,widgets,width,wifi,wifi_off,window,work,workflow,zoom_in,zoom_out&amp;display=block" />
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap"
+            rel="stylesheet" />
+    </noscript>
+    <!-- Icons that client JS inserts or changes after load (search results, recent tools,
+         copy buttons, status icons) get the same treatment lib/icon-text.js gives the
+         server HTML: the name moves into data-icon, the span is emptied and marked
+         aria-hidden, so rendered pages never expose names like "qr_code_2" as text. -->
+    <script>
+        (function () {
+            var NAME = /^\s*([a-z0-9_]+)\s*$/;
+            function fix(el) {
+                if (!el.classList || !el.classList.contains('material-symbols-outlined')) return;
+                var m = el.childNodes.length === 1 && el.firstChild.nodeType === 3 && NAME.exec(el.firstChild.nodeValue);
+                if (m) { el.setAttribute('data-icon', m[1]); el.textContent = ''; }
+                if (!el.hasAttribute('aria-hidden') && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby') && el.getAttribute('role') !== 'img') {
+                    el.setAttribute('aria-hidden', 'true');
+                }
+            }
+            function scan(node) {
+                if (node.nodeType !== 1) return;
+                fix(node);
+                if (node.firstElementChild) {
+                    var list = node.getElementsByClassName('material-symbols-outlined');
+                    for (var i = 0; i < list.length; i++) fix(list[i]);
+                }
+            }
+            try {
+                new MutationObserver(function (records) {
+                    for (var r = 0; r < records.length; r++) {
+                        var rec = records[r];
+                        if (rec.type === 'characterData') { if (rec.target.parentNode) fix(rec.target.parentNode); continue; }
+                        fix(rec.target);
+                        for (var a = 0; a < rec.addedNodes.length; a++) scan(rec.addedNodes[a]);
+                    }
+                }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+            } catch (e) { /* very old browser: server-side conversion still applies */ }
+        })();
+    </script>
+    <!-- Pre-built Tailwind CSS (replaces CDN for performance) -->
+    <link rel="stylesheet"
+        href="/css/styles.css?v=912cf2035d" />
+    <style>
+        body {
+            font-family: 'Spline Sans', sans-serif;
+        }
+
+        /* Reserve the icon's box (exactly 1em) so the blank→glyph transition during
+           font load produces no layout shift (CLS). The width is fixed, not just a
+           minimum: before the font arrives the ligature text (e.g. "qr_code_scanner")
+           is laid out invisibly at its full text width, then collapses to one glyph,
+           which moved everything beside it. font-size is intentionally NOT set
+           here so Tailwind text-* size utilities keep controlling the icon size.
+           :where() keeps this at ZERO specificity so Tailwind's .hidden / .dark:block
+           utilities always win — without it, this rule (loaded after styles.css) beat
+           .hidden on equal specificity and made BOTH theme-toggle icons show in light mode. */
+        :where(.material-symbols-outlined) {
+            display: inline-block;
+            width: 1em;
+            min-width: 1em;
+            overflow: hidden;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        /* Icon names live in data-icon (moved there server-side by lib/icon-text.js) so
+           they are not indexed as page text; draw them back as the ligature. */
+        .material-symbols-outlined[data-icon]:empty::before {
+            content: attr(data-icon);
+        }
+
+        /* WebKit/Blink scrollbar (Chrome, Edge, Opera, Safari) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e4e4e0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4d4d0;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #27272a;
+        }
+
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        /* Firefox scrollbar equivalent (no ::-webkit-scrollbar support) */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #e4e4e0 transparent;
+        }
+
+        html.dark {
+            scrollbar-color: #27272a transparent;
+        }
+
+        html {
+            background-color: #f8f8f5;
+        }
+
+        html.dark {
+            background-color: #09090b;
+        }
+
+        /* Telegram-style circular theme reveal (View Transitions API).
+           -----------------------------------------------------------
+           OLD snapshot (z-index 0) stays FULLY PAINTED underneath — the page content
+           outside the expanding circle never disappears or turns black.
+           NEW snapshot (z-index 1) sits on top and is revealed by a clip-path circle
+           that grows from the toggle button. Its @keyframes are injected per-click by
+           theme.js so the circle originates from the exact click position.
+
+           Two UA defaults MUST be overridden here or the page flashes black/blank:
+             1. animation: none  — kills the browser's default cross-fade. Without this,
+                the NEW snapshot fades opacity 0→1 *while* it is clipped, so early frames
+                show a translucent/empty layer (the "blank/black" flash).
+             2. mix-blend-mode: normal — the UA default is plus-lighter, which additively
+                blends the overlapping old+new snapshots and blows out / darkens pixels
+                mid-reveal. normal makes the new theme simply paint over the old.
+
+           No View Transitions support → instant, glitch-free swap in theme.js. */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(root) {
+            z-index: 0;
+        }
+
+        ::view-transition-new(root) {
+            z-index: 1;
+            /* clip-path @keyframes injected per-click by theme.js */
+        }
+    </style>
+    <script src="/js/theme.js" defer></script>
+
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+
+</head>
+

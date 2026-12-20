@@ -1,0 +1,251 @@
+            <footer class="w-full bg-surface-light dark:bg-background-dark border-t border-gray-200 dark:border-zinc-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 xl:px-40 py-16">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-10">
+            <div class="col-span-2 md:col-span-3 lg:col-span-1 flex flex-col gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center size-10 rounded-md overflow-hidden">
+                        <img src="/images/logo-112.webp" alt="<%= site.name %> Logo" class="w-full h-full object-contain" width="40" height="40" loading="lazy">
+                    </div>
+                    <h2 class="text-lg font-bold text-text-main dark:text-white"><%= site.name %></h2>
+                </div>
+                <p class="text-sm text-text-sub dark:text-gray-500 leading-relaxed">
+                    Free browser tools for developers, designers, and creators. Built by an independent developer with
+                    speed, privacy, and plain usefulness in mind.
+                </p>
+                <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                    <li><a class="hover:text-primary transition-colors" href="/tools">All Tools</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="/about">About Us</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="/services">Hire Us</a></li>
+                </ul>
+                
+
+
+<ul class="flex items-center gap-2" aria-label="<%= site.name %> on social media">
+    
+<% if (site.social.x) { %>
+    <li>
+        <a href="<%= site.social.x %>" target="_blank" rel="me noopener noreferrer"
+            aria-label="<%= site.name %> on X (opens in a new tab)" title="<%= site.name %> on X"
+            class="inline-flex items-center justify-center size-9 rounded-full border border-gray-200 dark:border-zinc-700 text-text-sub dark:text-gray-400 hover:text-text-main hover:border-text-main dark:hover:text-white dark:hover:border-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background-dark">
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+    </li>
+<% } %>
+    
+<% if (site.social.facebook) { %>
+    <li>
+        <a href="<%= site.social.facebook %>" target="_blank" rel="me noopener noreferrer"
+            aria-label="<%= site.name %> on Facebook (opens in a new tab)" title="<%= site.name %> on Facebook"
+            class="inline-flex items-center justify-center size-9 rounded-full border border-gray-200 dark:border-zinc-700 text-text-sub dark:text-gray-400 hover:text-text-main hover:border-text-main dark:hover:text-white dark:hover:border-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background-dark">
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+        </a>
+    </li>
+<% } %>
+    
+<% if (site.social.instagram) { %>
+    <li>
+        <a href="<%= site.social.instagram %>" target="_blank" rel="me noopener noreferrer"
+            aria-label="<%= site.name %> on Instagram (opens in a new tab)" title="<%= site.name %> on Instagram"
+            class="inline-flex items-center justify-center size-9 rounded-full border border-gray-200 dark:border-zinc-700 text-text-sub dark:text-gray-400 hover:text-text-main hover:border-text-main dark:hover:text-white dark:hover:border-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background-dark">
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+    </li>
+<% } %>
+    
+</ul>
+
+
+                
+<% if (site.donateUrl) { %>
+                <a href="<%= site.donateUrl %>" target="_blank" rel="noopener noreferrer"
+                    class="inline-block w-fit rounded-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background-dark">
+                    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee"
+                        width="174" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                        class="block w-[174px] max-w-full h-auto">
+                </a>
+<% } %>
+            </div>
+            
+            
+            
+            <div class="flex flex-col gap-10">
+                
+                <nav aria-label="Image Tools">
+                    <h3 class="font-bold text-text-main dark:text-white mb-4 text-base"><a class="hover:text-primary transition-colors" href="/category/image">Image Tools</a></h3>
+                    <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/bg-remover">AI Background Remover</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/image-converter">Image Format Converter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/image-compressor">Image Compressor</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/image-resizer">Image Resizer</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/color-extractor">Image Color Extractor</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/image-cropper">Image Crop Tool</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/image-base64">Image to Base64</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/dpi-changer">Image DPI Changer</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/ai-image-detector">AI Image Detector</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/passport-photo-maker">Passport Photo Maker</a></li>
+                        
+                    </ul>
+                </nav>
+                
+            </div>
+            
+            <div class="flex flex-col gap-10">
+                
+                <nav aria-label="Developer Tools">
+                    <h3 class="font-bold text-text-main dark:text-white mb-4 text-base"><a class="hover:text-primary transition-colors" href="/category/developer">Developer Tools</a></h3>
+                    <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/excel-to-json">Excel to JSON</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/csv-to-excel">CSV to Excel</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/excel-xml-converter">Excel ⇄ XML Converter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/json-formatter">JSON Formatter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/json-to-dart">JSON to Dart</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/html-to-flutter">HTML to Flutter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/flutter-to-html">Flutter to HTML</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/html-to-lottie">HTML to Lottie Converter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/css-minifier">CSS Minifier &amp; Beautifier</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/regex-tester">Regex Tester &amp; Debugger</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/uuid-generator">UUID Generator</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/base64-tool">Base64 to Text Converter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/markdown-to-html">Markdown to HTML Converter</a></li>
+                        
+                    </ul>
+                </nav>
+                
+            </div>
+            
+            <div class="flex flex-col gap-10">
+                
+                <nav aria-label="Color &amp; Design Tools">
+                    <h3 class="font-bold text-text-main dark:text-white mb-4 text-base"><a class="hover:text-primary transition-colors" href="/category/color">Color &amp; Design Tools</a></h3>
+                    <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/color-picker">Color Picker</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/gradient-generator">Gradient Generator</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/contrast-checker">Text Contrast Checker</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/oklch-color-picker">OKLCH Color Picker</a></li>
+                        
+                    </ul>
+                </nav>
+                
+                <nav aria-label="Audio Tools">
+                    <h3 class="font-bold text-text-main dark:text-white mb-4 text-base"><a class="hover:text-primary transition-colors" href="/category/audio">Audio Tools</a></h3>
+                    <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/audio-trimmer">Audio Trimmer</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/text-to-speech">Text to Speech</a></li>
+                        
+                    </ul>
+                </nav>
+                
+            </div>
+            
+            <div class="flex flex-col gap-10">
+                
+                <nav aria-label="Text &amp; File Tools">
+                    <h3 class="font-bold text-text-main dark:text-white mb-4 text-base"><a class="hover:text-primary transition-colors" href="/category/text">Text &amp; File Tools</a></h3>
+                    <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/word-counter">Word Counter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/case-converter">Case Converter</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/lorem-ipsum">Lorem Ipsum Generator</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/file-size-calc">File Size Calculator</a></li>
+                        
+                    </ul>
+                </nav>
+                
+                <nav aria-label="QR &amp; Barcode Tools">
+                    <h3 class="font-bold text-text-main dark:text-white mb-4 text-base"><a class="hover:text-primary transition-colors" href="/category/qr-barcode">QR &amp; Barcode Tools</a></h3>
+                    <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/qr-generator">QR Code Generator</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/barcode-generator">Barcode Generator</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/qr-barcode-scanner">QR &amp; Barcode Scanner</a></li>
+                        
+                    </ul>
+                </nav>
+                
+            </div>
+            
+            <div class="flex flex-col gap-10">
+                
+                <nav aria-label="PDF Tools">
+                    <h3 class="font-bold text-text-main dark:text-white mb-4 text-base"><a class="hover:text-primary transition-colors" href="/category/pdf">PDF Tools</a></h3>
+                    <ul class="flex flex-col gap-2 text-sm text-text-sub dark:text-gray-400">
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/pdf-editor">Browser PDF Editor</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/merge-pdf">Merge PDF</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/split-pdf">Split PDF</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/compress-pdf">Compress PDF</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/flatten-pdf">Flatten PDF</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/pdf-header-footer">PDF Header &amp; Footer</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/flipkart-meesho-label-crop">Flipkart &amp; Meesho Label Crop</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/pdf-to-jpg">PDF to JPG</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/pdf-to-text">PDF to Text</a></li>
+                        
+                        <li><a class="hover:text-primary transition-colors" href="/tools/jpg-to-pdf">JPG to PDF</a></li>
+                        
+                    </ul>
+                </nav>
+                
+            </div>
+            
+        </div>
+        <div
+            class="border-t border-gray-200 dark:border-zinc-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-sub dark:text-gray-500">
+            <p>&copy; 2026 <%= site.name %>. All rights reserved.</p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center">
+                <a class="hover:text-text-main dark:hover:text-white transition-colors" href="/about">About</a>
+                <a class="hover:text-text-main dark:hover:text-white transition-colors" href="/contact">Contact</a>
+                <a class="hover:text-text-main dark:hover:text-white transition-colors"
+                    href="/privacy-policy">Privacy</a>
+                <a class="hover:text-text-main dark:hover:text-white transition-colors" href="/terms">Terms</a>
+                <a class="hover:text-text-main dark:hover:text-white transition-colors"
+                    href="/cookie-policy">Cookies</a>
+                <a class="hover:text-text-main dark:hover:text-white transition-colors"
+                    href="/disclaimer">Disclaimer</a>
+                <button type="button" class="hover:text-text-main dark:hover:text-white transition-colors cursor-pointer"
+                    onclick="window.SiteConsent_showBanner && window.SiteConsent_showBanner()">Cookie Settings</button>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,644 @@
+
+<!-- Theme toggle click handler is managed by public/js/theme.js -->
+
+<!-- First-visit privacy reassurance popup (shown once per visitor) -->
+<!--
+  Cookie / privacy consent banner (non-intrusive, bottom-anchored).
+  ----------------------------------------------------------------
+  Replaces the previous full-screen modal. This banner:
+    - sits at the BOTTOM of the viewport and never covers page content,
+    - does NOT lock body scroll or dim/overlay the page,
+    - is mobile-friendly and easy to dismiss,
+    - drives Google Consent Mode v2 via public/js/consent.js.
+
+  It serves two jobs at once: the <%= site.name %> privacy reassurance ("your files never
+  leave your device") AND the cookie/ads consent choice required for AdSense in
+  the EEA/UK. It only appears until the visitor makes a choice (Accept / Decline),
+  stored in localStorage by consent.js. Accessible: role="region", labelled, and
+  fully keyboard-operable, but NOT a focus-trapping modal (it's non-blocking).
+-->
+<div id="cookie-banner"
+    class="hidden fixed inset-x-0 bottom-0 z-[120] p-3 sm:p-4 pointer-events-none"
+    role="region" aria-label="Privacy and cookie notice">
+    <div
+        class="pointer-events-auto mx-auto max-w-3xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden opacity-0 translate-y-4 transition-all duration-300 ease-out"
+        id="cookie-banner-card">
+        <div class="p-4 sm:p-5">
+            <div class="flex items-start gap-3 sm:gap-4">
+                <div
+                    class="hidden sm:flex items-center justify-center size-11 rounded-xl bg-primary/15 text-primary-strong dark:text-primary shrink-0">
+                    <span aria-hidden="true" class="material-symbols-outlined" data-icon="cookie"></span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm sm:text-base font-bold text-text-main dark:text-white mb-1">
+                        Your privacy, your choice
+                    </p>
+                    <p class="text-xs sm:text-sm text-text-sub dark:text-gray-400 leading-relaxed">
+                        Your files never leave your device — every tool runs 100% in your browser. We also use
+                        cookies for privacy-friendly analytics and ads to keep <%= site.name %> free. See our
+                        <a href="/cookie-policy" class="text-primary-strong dark:text-primary font-semibold hover:underline">Cookie Policy</a>
+                        and
+                        <a href="/privacy-policy" class="text-primary-strong dark:text-primary font-semibold hover:underline">Privacy Policy</a>.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-3 mt-4">
+                <button id="cookie-decline" type="button"
+                    class="order-2 sm:order-1 inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-gray-200 dark:border-white/10 text-text-main dark:text-white font-semibold text-sm hover:bg-gray-50 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Decline
+                </button>
+                <button id="cookie-accept" type="button"
+                    class="order-1 sm:order-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-text-main font-bold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-light dark:focus-visible:ring-offset-surface-dark">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-icon="check_circle"></span>
+                    Accept all
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        // SiteConsent is provided by /js/consent.js (loaded with defer in <head>).
+        // It may not be ready yet at parse time, so resolve it lazily on click.
+        function consent() { return window.SiteConsent; }
+
+        var banner = document.getElementById('cookie-banner');
+        if (!banner) return;
+        var card = document.getElementById('cookie-banner-card');
+        var acceptBtn = document.getElementById('cookie-accept');
+        var declineBtn = document.getElementById('cookie-decline');
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // If the visitor already chose (granted/denied), never show the banner.
+        function alreadyDecided() {
+            // Prefer the value the head script already read into window.__twConsentState.
+            var s = window.__twConsentState;
+            if (s === 'granted' || s === 'denied') return true;
+            // Fallback to live read via the consent API.
+            var c = consent();
+            return c ? c.hasDecided() : false;
+        }
+
+        function hide() {
+            card.classList.add('opacity-0', 'translate-y-4');
+            var finish = function () { banner.classList.add('hidden'); };
+            if (reduceMotion) { finish(); } else { setTimeout(finish, 300); }
+        }
+
+        function show() {
+            banner.classList.remove('hidden');
+            // Next frame: animate in (no layout/scroll lock — purely visual).
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    card.classList.remove('opacity-0', 'translate-y-4');
+                });
+            });
+        }
+        window.SiteConsent_showBanner = show;
+
+        acceptBtn && acceptBtn.addEventListener('click', function () {
+            var c = consent(); if (c) c.grant();
+            hide();
+        });
+        declineBtn && declineBtn.addEventListener('click', function () {
+            var c = consent(); if (c) c.deny();
+            hide();
+        });
+
+        if (alreadyDecided()) return;
+
+        // Small delay so the banner doesn't compete with first paint / LCP.
+        function schedule() { setTimeout(show, 800); }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', schedule);
+        } else {
+            schedule();
+        }
+    })();
+</script>
+
+
+<!-- "What's New" dialog (Audio Tools & QR & Barcode Tools), shown once to returning visitors.
+     Not on tool pages: visitors from search come to use the tool, and a full-screen
+     dialog over it is the first thing they complained about. -->
+
+<!-- ============================================================================
+     <%= site.name %> "What's New" Dialog
+     ----------------------------------------------------------------------------
+     Announces the two new categories: Audio Tools and QR & Barcode Tools.
+
+     Built to stay out of the way (rules in the script below):
+       - shown at most ONCE per announcement (ANNOUNCEMENT_ID), never repeated,
+       - only to returning visitors: a first-time visitor has nothing "new" to see,
+       - never at the same time as the cookie banner,
+       - not after the visitor has started scrolling, clicking or typing on the page,
+       - not after EXPIRES (an announcement stops being news),
+       - not on tool pages (footer.ejs only includes it on other pages).
+     To announce something new later: change the content, ANNOUNCEMENT_ID and EXPIRES.
+
+     Accessibility: role="dialog", aria-modal="true", focus trap, Esc to close.
+     ============================================================================ -->
+
+<div id="tw-announcement-modal"
+    class="fixed inset-0 z-[140] flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-y-auto hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tw-announcement-title"
+    aria-describedby="tw-announcement-desc">
+
+    <!-- Backdrop -->
+    <div id="tw-announcement-backdrop"
+        class="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 cursor-pointer"
+        aria-hidden="true">
+    </div>
+
+    <!-- Card -->
+    <div id="tw-announcement-card"
+        class="relative w-full max-w-2xl lg:max-w-3xl bg-surface-light/95 dark:bg-[#121216]/95 backdrop-blur-xl border border-gray-200/90 dark:border-white/10 rounded-3xl sm:rounded-[2rem] shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 ease-out z-10 flex flex-col my-auto max-h-[92vh]">
+
+        <div class="absolute -top-24 -left-24 size-64 bg-primary/25 dark:bg-primary/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -top-24 -right-24 size-64 bg-violet-500/20 dark:bg-violet-500/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Header -->
+        <div class="relative px-5 sm:px-8 pt-6 sm:pt-8 pb-4 flex items-start justify-between gap-4 border-b border-gray-100 dark:border-white/5">
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/20 dark:bg-primary/15 text-text-main dark:text-primary border border-primary/30 shadow-sm">
+                        <span class="material-symbols-outlined text-[16px] text-amber-500 dark:text-primary" aria-hidden="true" data-icon="bolt"></span>
+                        What's New in <%= site.name %>
+                    </span>
+                </div>
+                <h2 id="tw-announcement-title" class="text-2xl sm:text-3xl font-black text-text-main dark:text-white tracking-tight leading-snug">
+                    New: <span class="text-teal-600 dark:text-teal-400">Audio Tools</span> &amp; <span class="text-violet-600 dark:text-violet-400">QR &amp; Barcode Tools</span>
+                </h2>
+                <p id="tw-announcement-desc" class="text-xs sm:text-sm text-text-sub dark:text-gray-400 max-w-xl leading-relaxed">
+                    Two new categories, five new tools. Like everything on <%= site.name %>, they run in your browser: nothing is uploaded, no sign-up, free.
+                </p>
+            </div>
+
+            <button id="tw-announcement-close"
+                type="button"
+                aria-label="Close"
+                class="size-9 sm:size-10 rounded-full flex items-center justify-center text-text-sub dark:text-gray-400 hover:text-text-main dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true" data-icon="close"></span>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="relative px-5 sm:px-8 py-5 overflow-y-auto flex-grow flex flex-col gap-4 sm:gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Audio Tools -->
+                <div class="relative flex flex-col justify-between p-5 rounded-2xl bg-gradient-to-br from-teal-50/70 via-white to-emerald-50/40 dark:from-teal-950/25 dark:via-surface-dark dark:to-emerald-950/15 border border-teal-100 dark:border-teal-900/30">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="size-11 rounded-xl bg-teal-500/10 dark:bg-teal-500/20 border border-teal-200/60 dark:border-teal-700/40 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                                <span class="material-symbols-outlined text-2xl" aria-hidden="true" data-icon="graphic_eq"></span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-text-main dark:text-white">Audio Tools</h3>
+                        </div>
+
+                        <ul class="flex flex-col gap-2.5 text-xs sm:text-sm text-text-sub dark:text-gray-300">
+                            <li>
+                                <a href="/tools/audio-trimmer" class="tw-announcement-link font-semibold text-text-main dark:text-white hover:text-teal-700 dark:hover:text-teal-300 underline-offset-2 hover:underline">Audio Trimmer</a>
+                                <span class="block mt-0.5">Cut MP3, WAV and M4A on a waveform, add fades and make iPhone or Android ringtones.</span>
+                            </li>
+                            <li>
+                                <a href="/tools/text-to-speech" class="tw-announcement-link font-semibold text-text-main dark:text-white hover:text-teal-700 dark:hover:text-teal-300 underline-offset-2 hover:underline">Text to Speech</a>
+                                <span class="block mt-0.5">Natural AI voices that run on your device. Download MP3 or WAV.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="/category/audio"
+                        class="tw-announcement-link mt-4 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">
+                        <span>Explore Audio Tools</span>
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true" data-icon="arrow_forward"></span>
+                    </a>
+                </div>
+
+                <!-- QR & Barcode Tools -->
+                <div class="relative flex flex-col justify-between p-5 rounded-2xl bg-gradient-to-br from-violet-50/70 via-white to-indigo-50/40 dark:from-violet-950/25 dark:via-surface-dark dark:to-indigo-950/15 border border-violet-100 dark:border-violet-900/30">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="size-11 rounded-xl bg-violet-500/10 dark:bg-violet-500/20 border border-violet-200/60 dark:border-violet-700/40 flex items-center justify-center text-violet-600 dark:text-violet-400 shrink-0">
+                                <span class="material-symbols-outlined text-2xl" aria-hidden="true" data-icon="qr_code_2"></span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-text-main dark:text-white">QR &amp; Barcode Tools</h3>
+                        </div>
+
+                        <ul class="flex flex-col gap-2.5 text-xs sm:text-sm text-text-sub dark:text-gray-300">
+                            <li>
+                                <a href="/tools/qr-generator" class="tw-announcement-link font-semibold text-text-main dark:text-white hover:text-violet-700 dark:hover:text-violet-300 underline-offset-2 hover:underline">QR Code Generator</a>
+                                <span class="block mt-0.5">Add your logo and colors, or make many codes at once and download a ZIP or PDF.</span>
+                            </li>
+                            <li>
+                                <a href="/tools/barcode-generator" class="tw-announcement-link font-semibold text-text-main dark:text-white hover:text-violet-700 dark:hover:text-violet-300 underline-offset-2 hover:underline">Barcode Generator</a>
+                                <span class="block mt-0.5">EAN, UPC, Code 128 and more, with check digits added for you.</span>
+                            </li>
+                            <li>
+                                <a href="/tools/qr-barcode-scanner" class="tw-announcement-link font-semibold text-text-main dark:text-white hover:text-violet-700 dark:hover:text-violet-300 underline-offset-2 hover:underline">QR &amp; Barcode Scanner</a>
+                                <span class="block mt-0.5">Read codes from an image, a screenshot or your camera, with links checked first.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="/category/qr-barcode"
+                        class="tw-announcement-link mt-4 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs sm:text-sm shadow-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
+                        <span>Explore QR &amp; Barcode Tools</span>
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true" data-icon="arrow_forward"></span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="relative px-5 sm:px-8 py-4 bg-gray-50/80 dark:bg-surface-dark/90 border-t border-gray-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-text-sub dark:text-gray-400 font-medium">
+                <span class="material-symbols-outlined text-[18px] text-emerald-500" aria-hidden="true" data-icon="verified_user"></span>
+                <span>You'll only see this once.</span>
+            </div>
+            <button id="tw-announcement-gotit"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2 rounded-xl bg-primary hover:bg-primary-hover text-text-main font-bold text-xs sm:text-sm transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Got it
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    (function () {
+        // Change both when the content above announces something new.
+        var ANNOUNCEMENT_ID = 'audio-qr-2026-11';
+        var EXPIRES = Date.UTC(2027, 0, 1);          // stop showing from 1 Jan 2027
+
+        var SEEN_KEY = 'tw_announcement_seen';       // id of the last announcement shown
+        var VISITED_KEY = 'tw_visited';              // set on every page view
+        var LEGACY_KEY = 'tw_announcement_last_seen_ts_v1'; // old 2-day dialog
+        var CONSENT_KEY = 'tw_consent_v1';           // cookie banner choice (consent.js)
+        var DELAY_MS = 2000;
+
+        var modal = document.getElementById('tw-announcement-modal');
+        if (!modal) return;
+
+        var backdrop = document.getElementById('tw-announcement-backdrop');
+        var card = document.getElementById('tw-announcement-card');
+        var closeBtn = document.getElementById('tw-announcement-close');
+        var gotItBtn = document.getElementById('tw-announcement-gotit');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var previousActiveElement = null;
+
+        function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+        function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+        function markSeen() { set(SEEN_KEY, ANNOUNCEMENT_ID); }
+
+        // Anyone who has been here before: our own marker, a cookie choice, or the old dialog's timestamp.
+        var returning = !!(get(VISITED_KEY) || get(CONSENT_KEY) || get(LEGACY_KEY));
+        set(VISITED_KEY, '1');
+        try { localStorage.removeItem(LEGACY_KEY); } catch (e) {}
+
+        function shouldDisplay() {
+            if (Date.now() >= EXPIRES) return false;
+            if (get(SEEN_KEY) === ANNOUNCEMENT_ID) return false;
+            if (!returning) return false;            // first visit: nothing is "new" to them
+            if (!get(CONSENT_KEY)) return false;     // cookie banner is up: don't stack on it
+            return true;
+        }
+
+        function showModal() {
+            previousActiveElement = document.activeElement;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    backdrop.classList.remove('opacity-0');
+                    backdrop.classList.add('opacity-100');
+                    card.classList.remove('opacity-0', 'scale-95');
+                    card.classList.add('opacity-100', 'scale-100');
+                    (gotItBtn || closeBtn).focus();
+                });
+            });
+            document.addEventListener('keydown', handleKeyDown);
+            // Counted as seen as soon as it is shown, so it never comes back,
+            // even if the visitor leaves without closing it.
+            markSeen();
+        }
+
+        function hideModal() {
+            backdrop.classList.remove('opacity-100');
+            backdrop.classList.add('opacity-0');
+            card.classList.remove('opacity-100', 'scale-100');
+            card.classList.add('opacity-0', 'scale-95');
+            var finish = function () {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+                document.removeEventListener('keydown', handleKeyDown);
+                if (previousActiveElement && typeof previousActiveElement.focus === 'function') {
+                    previousActiveElement.focus();
+                }
+            };
+            if (reduceMotion) finish(); else setTimeout(finish, 300);
+        }
+
+        function handleKeyDown(e) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                hideModal();
+                return;
+            }
+            if (e.key === 'Tab') {
+                var focusables = Array.prototype.filter.call(
+                    modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'),
+                    function (el) { return !el.disabled && el.offsetParent !== null; }
+                );
+                if (!focusables.length) return;
+                var first = focusables[0];
+                var last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        }
+
+        closeBtn && closeBtn.addEventListener('click', hideModal);
+        gotItBtn && gotItBtn.addEventListener('click', hideModal);
+        backdrop && backdrop.addEventListener('click', hideModal);
+
+        // Manual triggers for testing
+        window.SiteAnnouncement_show = showModal;
+        window.SiteAnnouncement_reset = function () {
+            try { localStorage.removeItem(SEEN_KEY); } catch (e) {}
+            showModal();
+        };
+
+        if (!shouldDisplay()) return;
+
+        // Wait a moment after load, and give up for this page view if the visitor
+        // has already started using the page. It will try again on the next page.
+        var timer = null;
+        var BUSY_EVENTS = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+        function cancel() {
+            clearTimeout(timer);
+            BUSY_EVENTS.forEach(function (ev) { window.removeEventListener(ev, cancel, true); });
+        }
+        function schedule() {
+            BUSY_EVENTS.forEach(function (ev) { window.addEventListener(ev, cancel, { capture: true, passive: true }); });
+            timer = setTimeout(function () {
+                cancel();
+                if (shouldDisplay()) showModal();
+            }, DELAY_MS);
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', schedule);
+        } else {
+            schedule();
+        }
+    })();
+</script>
+
+
+
+    </div>
+    <script>
+        function toggleSection(categoryId) {
+            const grid = document.getElementById(categoryId + '-grid');
+            if (!grid) return;
+
+            const cards = grid.querySelectorAll('.tool-card');
+            const viewText = document.getElementById(categoryId + '-view-text');
+            const viewIcon = document.getElementById(categoryId + '-view-icon');
+
+            if (!viewText) return;
+
+            const isExpanding = viewText.innerText === 'View All';
+
+            cards.forEach((card, index) => {
+                if (index >= 4) {
+                    if (isExpanding) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+
+            if (isExpanding) {
+                viewText.innerText = 'Show Less';
+                viewIcon.innerText = 'expand_less';
+            } else {
+                viewText.innerText = 'View All';
+                viewIcon.innerText = 'arrow_forward';
+            }
+        }
+
+        // Filtering logic removed to prevent conflict with header search dropdown
+
+
+        // Handle URL Search Param (for Mobile Menu Redirection)
+        function handleUrlSearch() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchQuery = urlParams.get('search');
+
+            if (searchQuery) {
+                const mainSearch = document.querySelector('input[placeholder*="Search"]');
+                if (mainSearch) {
+                    mainSearch.value = searchQuery;
+                    // Trigger input event to filter
+                    mainSearch.dispatchEvent(new Event('input'));
+
+                    // Scroll to results
+                    setTimeout(() => {
+                        const firstVisibleSection = document.querySelector('section[id$="-section"]:not(.hidden)');
+                        if (firstVisibleSection) {
+                            firstVisibleSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 100);
+                }
+            }
+        }
+
+        // Execute on load
+        handleUrlSearch();
+
+        // Category filter chips: show one category at a time (with all its tools), or everything
+        (function () {
+            const chips = document.querySelectorAll('#category-filter .category-chip');
+            if (!chips.length) return;
+            const extraSections = ['recent-tools-section', 'popular-tools-section'];
+
+            function applyFilter(filter) {
+                chips.forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.filter === filter)));
+                const showAll = filter === 'all';
+
+                extraSections.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('filtered-out', !showAll);
+                });
+
+                document.querySelectorAll('.tool-card[data-category]').forEach(card => {
+                    const section = document.getElementById(card.dataset.category + '-section');
+                    if (section) section.classList.toggle('hidden', !showAll && card.dataset.category !== filter);
+                });
+
+                // A single category shows every tool; "All tools" goes back to the first four per category
+                document.querySelectorAll('[id$="-grid"]').forEach(grid => {
+                    grid.querySelectorAll('.tool-card[data-category]').forEach((card, index) => {
+                        if (index >= 4) card.classList.toggle('hidden', showAll);
+                    });
+                });
+            }
+
+            chips.forEach(chip => chip.addEventListener('click', () => applyFilter(chip.dataset.filter)));
+        })();
+
+        // Recently Used Tools Renderer
+        (function () {
+            function renderRecentTools() {
+                const section = document.getElementById('recent-tools-section');
+                const grid = document.getElementById('recent-tools-grid');
+                const clearBtn = document.getElementById('clear-recent-btn');
+                if (!section || !grid) return;
+
+                const searchDataEl = document.getElementById('search-index-data');
+                let toolsIndex = [];
+                if (searchDataEl && searchDataEl.textContent.trim()) {
+                    try {
+                        toolsIndex = JSON.parse(searchDataEl.textContent);
+                    } catch (e) {}
+                }
+
+                const toolsMap = {};
+                toolsIndex.forEach(function (t) {
+                    if (t && t.slug) toolsMap[t.slug] = t;
+                });
+
+                let recentSlugs = [];
+                try {
+                    recentSlugs = JSON.parse(localStorage.getItem('tw_recent_tools') || '[]');
+                } catch (e) {}
+
+                const recentTools = recentSlugs
+                    .map(function (slug) { return toolsMap[slug]; })
+                    .filter(Boolean)
+                    .slice(0, 4);
+
+                if (recentTools.length === 0) {
+                    section.classList.add('hidden');
+                    grid.innerHTML = '';
+                    return;
+                }
+
+                grid.innerHTML = recentTools.map(function (tool) {
+                    const color = tool.color || 'blue';
+                    return `
+                        <div class="tool-card group relative flex flex-col min-w-0 bg-surface-light dark:bg-surface-dark p-6 rounded-3xl border border-transparent hover:border-primary/50 transition-all shadow-soft hover:shadow-lg dark:shadow-none hover:-translate-y-1"
+                            data-name="${tool.name.toLowerCase()}">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-full bg-gradient-to-br from-${color}-50 to-${color}-100/50 dark:from-${color}-900/30 dark:to-${color}-900/10 border border-${color}-200/50 dark:border-${color}-700/30 flex items-center justify-center text-${color}-600 dark:text-${color}-400 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-${color}-500/20 transition-all duration-300">
+                                    <span class="material-symbols-outlined text-3xl drop-shadow-sm">
+                                        ${tool.icon || 'apps'}
+                                    </span>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-text-sub dark:text-gray-400 bg-background-light dark:bg-background-dark px-2.5 py-1 rounded-full border border-gray-200/60 dark:border-zinc-800">
+                                    <span class="material-symbols-outlined text-xs text-primary">schedule</span> Recent
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">
+                                ${tool.name}
+                            </h3>
+                            <p class="text-sm text-text-sub dark:text-gray-400 flex-grow mb-6 line-clamp-3">
+                                ${tool.description || ''}
+                            </p>
+                            <a href="/tools/${tool.slug}" aria-label="Open ${tool.name}"
+                                class="w-full h-10 rounded-full bg-background-light dark:bg-background-dark text-text-main dark:text-white font-semibold text-sm hover:bg-primary dark:hover:bg-primary hover:text-text-main dark:hover:text-text-main transition-colors flex items-center justify-center gap-2 group/btn">
+                                Open
+                                <span class="material-symbols-outlined text-base group-hover/btn:translate-x-0.5 transition-transform"
+                                    aria-hidden="true">arrow_forward</span>
+                            </a>
+                        </div>
+                    `;
+                }).join('');
+
+                section.classList.remove('hidden');
+
+                if (clearBtn && !clearBtn._bound) {
+                    clearBtn._bound = true;
+                    clearBtn.addEventListener('click', function () {
+                        try {
+                            localStorage.removeItem('tw_recent_tools');
+                        } catch (e) {}
+                        section.classList.add('hidden');
+                        grid.innerHTML = '';
+                    });
+                }
+            }
+
+            if (document.readyState !== 'loading') renderRecentTools();
+            else document.addEventListener('DOMContentLoaded', renderRecentTools);
+
+            window.addEventListener('tw:recent-updated', renderRecentTools);
+        })();
+
+        // FAQ Progressive Enhancement Accordion
+        (function () {
+            if (window.__faqAccordionInit) return;
+            window.__faqAccordionInit = true;
+            function init() {
+                var items = document.querySelectorAll('details.faq-item');
+                items.forEach(function (d) {
+                    var panel = d.querySelector('.faq-panel');
+                    var summary = d.querySelector('summary');
+                    if (!panel || !summary) return;
+                    panel.style.overflow = 'hidden';
+                    panel.style.willChange = 'height';
+                    panel.style.transition = 'height 280ms cubic-bezier(0.4,0,0.2,1), opacity 220ms ease';
+                    panel.style.height = d.open ? 'auto' : '0px';
+                    panel.style.opacity = d.open ? '1' : '0';
+
+                    summary.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        if (d.open) {
+                            panel.style.height = panel.scrollHeight + 'px';
+                            requestAnimationFrame(function () {
+                                panel.style.height = '0px';
+                                panel.style.opacity = '0';
+                            });
+                            var onClose = function () {
+                                d.open = false;
+                                panel.removeEventListener('transitionend', onClose);
+                            };
+                            panel.addEventListener('transitionend', onClose);
+                        } else {
+                            d.open = true;
+                            panel.style.opacity = '1';
+                            var target = panel.scrollHeight;
+                            panel.style.height = '0px';
+                            requestAnimationFrame(function () {
+                                panel.style.height = target + 'px';
+                            });
+                            var onOpen = function (ev) {
+                                if (ev.propertyName !== 'height') return;
+                                panel.style.height = 'auto';
+                                panel.removeEventListener('transitionend', onOpen);
+                            };
+                            panel.addEventListener('transitionend', onOpen);
+                        }
+                    });
+                });
+            }
+            if (document.readyState !== 'loading') init();
+            else document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+
+</html>

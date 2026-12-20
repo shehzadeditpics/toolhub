@@ -1,0 +1,370 @@
+[
+  {
+    "name": "AI Background Remover",
+    "slug": "bg-remover",
+    "icon": "auto_fix_high",
+    "color": "purple",
+    "category": "Image Tools",
+    "description": "Remove photo backgrounds online for free with on-device AI. Get clean transparent PNGs or custom color backdrops with 100% private in-browser processing."
+  },
+  {
+    "name": "Image Format Converter",
+    "slug": "image-converter",
+    "icon": "transform",
+    "color": "blue",
+    "category": "Image Tools",
+    "description": "Convert JPG, PNG, WebP, GIF, and BMP files in your browser. Handle one image or a batch without uploading anything."
+  },
+  {
+    "name": "Image Compressor",
+    "slug": "image-compressor",
+    "icon": "compress",
+    "color": "orange",
+    "category": "Image Tools",
+    "description": "Compress JPG, PNG, and WebP images online for free without losing quality. Reduce file sizes by up to 80% locally in your browser with 100% privacy."
+  },
+  {
+    "name": "Image Resizer",
+    "slug": "image-resizer",
+    "icon": "aspect_ratio",
+    "color": "green",
+    "category": "Image Tools",
+    "description": "Resize JPG, PNG, and WebP images to exact pixel dimensions or social media presets online for free. 100% in-browser scaling with zero quality loss."
+  },
+  {
+    "name": "Image Color Extractor",
+    "slug": "color-extractor",
+    "icon": "colorize",
+    "color": "pink",
+    "category": "Image Tools",
+    "description": "Extract dominant color palettes and HEX, RGB, HSL codes from any image online for free. 100% in-browser client-side color extraction with zero uploads."
+  },
+  {
+    "name": "Image Crop Tool",
+    "slug": "image-cropper",
+    "icon": "crop",
+    "color": "red",
+    "category": "Image Tools",
+    "description": "Crop JPG, PNG, and WebP images online for free with exact aspect ratios or freeform framing. Fast, pixel-perfect, 100% private in-browser cropping."
+  },
+  {
+    "name": "Image to Base64",
+    "slug": "image-base64",
+    "icon": "data_object",
+    "color": "indigo",
+    "category": "Image Tools",
+    "description": "Convert JPG, PNG, and WebP images to Base64 Data URIs or decode strings back to images online for free. Fast, 100% private in-browser encoding with zero uploads."
+  },
+  {
+    "name": "Image DPI Changer",
+    "slug": "dpi-changer",
+    "icon": "high_quality",
+    "color": "cyan",
+    "category": "Image Tools",
+    "description": "Change image DPI online for free to 300, 600, or custom values for print prep. Fast, 100% private in-browser metadata updates with zero pixel loss."
+  },
+  {
+    "name": "AI Image Detector",
+    "slug": "ai-image-detector",
+    "icon": "image_search",
+    "color": "fuchsia",
+    "category": "Image Tools",
+    "description": "Check if an image is AI-generated for free. Reads Content Credentials (C2PA), IPTC AI labels and Midjourney, DALL·E, Stable Diffusion and Firefly data inside the file, 100% in your browser."
+  },
+  {
+    "name": "Passport Photo Maker",
+    "slug": "passport-photo-maker",
+    "icon": "portrait",
+    "color": "teal",
+    "category": "Image Tools",
+    "description": "Make passport size photos online for free. Crop to India 35×45 mm, US 2×2 inch, UK, Schengen, Canada and more, then print copies on A4 or 4×6 paper as a PDF, 100% in your browser."
+  },
+  {
+    "name": "Excel to JSON",
+    "slug": "excel-to-json",
+    "icon": "table_view",
+    "color": "emerald",
+    "category": "Developer Tools",
+    "description": "Convert Excel (XLSX, XLS) and CSV spreadsheets to JSON arrays or JSON to Excel online for free. Fast, 100% private in-browser conversion with zero uploads."
+  },
+  {
+    "name": "CSV to Excel",
+    "slug": "csv-to-excel",
+    "icon": "grid_on",
+    "color": "emerald",
+    "category": "Developer Tools",
+    "description": "Convert CSV files to Excel (.xlsx) online for free. Keeps leading zeros and long numbers, detects the delimiter and encoding, and never uploads your data."
+  },
+  {
+    "name": "Excel ⇄ XML Converter",
+    "slug": "excel-xml-converter",
+    "icon": "description",
+    "color": "emerald",
+    "category": "Developer Tools",
+    "description": "Convert Excel (XLSX, XLS) workbooks to XML or rebuild Excel sheets from XML files online for free. Fast, 100% private in-browser conversion with zero uploads."
+  },
+  {
+    "name": "JSON Formatter",
+    "slug": "json-formatter",
+    "icon": "data_object",
+    "color": "blue",
+    "category": "Developer Tools",
+    "description": "Format, validate, and minify JSON online for free with instant syntax error detection. Fast, 100% private in-browser JSON beautifier with zero data uploads."
+  },
+  {
+    "name": "JSON to Dart",
+    "slug": "json-to-dart",
+    "icon": "code",
+    "color": "teal",
+    "category": "Developer Tools",
+    "description": "Generate null-safe Dart model classes from JSON responses for Flutter apps and API integrations."
+  },
+  {
+    "name": "HTML to Flutter",
+    "slug": "html-to-flutter",
+    "icon": "widgets",
+    "color": "sky",
+    "category": "Developer Tools",
+    "description": "Convert HTML and CSS snippets into clean, null-safe Flutter widgets instantly in your browser. Recreate responsive web layouts in Dart with 100% privacy."
+  },
+  {
+    "name": "Flutter to HTML",
+    "slug": "flutter-to-html",
+    "icon": "html",
+    "color": "sky",
+    "category": "Developer Tools",
+    "description": "Convert Flutter widget code into HTML and CSS that looks the same. Runs your Dart classes, state and themes, applies Flutter layout rules and Material 3 styles, and previews the result on a phone screen."
+  },
+  {
+    "name": "HTML to Lottie Converter",
+    "slug": "html-to-lottie",
+    "icon": "animation",
+    "color": "violet",
+    "category": "Developer Tools",
+    "description": "Convert HTML and CSS animations to Lottie JSON or .lottie files, and turn Lottie animations back into pure HTML and CSS. Free, private and fully in your browser."
+  },
+  {
+    "name": "CSS Minifier & Beautifier",
+    "slug": "css-minifier",
+    "icon": "css",
+    "color": "pink",
+    "category": "Developer Tools",
+    "description": "Minify and compress CSS code online for free. Remove whitespace and comments to reduce file size, accelerate page speed, and optimize web performance."
+  },
+  {
+    "name": "Regex Tester & Debugger",
+    "slug": "regex-tester",
+    "icon": "rule",
+    "color": "purple",
+    "category": "Developer Tools",
+    "description": "Test, debug, and validate regular expressions online in real time. Highlight pattern matches, inspect capturing groups, and test regex flags with 100% privacy."
+  },
+  {
+    "name": "UUID Generator",
+    "slug": "uuid-generator",
+    "icon": "fingerprint",
+    "color": "gray",
+    "category": "Developer Tools",
+    "description": "Generate cryptographically secure UUID v4 and v1 identifiers online for free. Bulk generate up to 1,000 unique IDs instantly with 100% in-browser privacy."
+  },
+  {
+    "name": "Base64 to Text Converter",
+    "slug": "base64-tool",
+    "icon": "enhanced_encryption",
+    "color": "indigo",
+    "category": "Developer Tools",
+    "description": "Encode plain text to Base64 or decode Base64 strings to readable UTF-8 text online for free. Fast, bidirectional conversion with 100% in-browser privacy."
+  },
+  {
+    "name": "Markdown to HTML Converter",
+    "slug": "markdown-to-html",
+    "icon": "markdown",
+    "color": "slate",
+    "category": "Developer Tools",
+    "description": "Convert Markdown to clean semantic HTML online for free. Real-time preview with GitHub Flavored Markdown (GFM) support and 100% in-browser privacy."
+  },
+  {
+    "name": "Color Picker",
+    "slug": "color-picker",
+    "icon": "palette",
+    "color": "amber",
+    "category": "Color & Design Tools",
+    "description": "Pick exact colors from images with a precision 4x zoom eyedropper. Convert and copy HEX, RGB, HSL, and CMYK codes instantly with 100% on-device privacy."
+  },
+  {
+    "name": "Gradient Generator",
+    "slug": "gradient-generator",
+    "icon": "gradient",
+    "color": "fuchsia",
+    "category": "Color & Design Tools",
+    "description": "Create custom linear, radial, and conic gradients with interactive color stops. Export CSS, Tailwind, Flutter, and SwiftUI code with 100% on-device privacy."
+  },
+  {
+    "name": "Text Contrast Checker",
+    "slug": "contrast-checker",
+    "icon": "contrast",
+    "color": "zinc",
+    "category": "Color & Design Tools",
+    "description": "Test text and background color contrast against WCAG 2.1 AA and AAA accessibility rules. Check real-time contrast ratios with 100% on-device privacy."
+  },
+  {
+    "name": "OKLCH Color Picker",
+    "slug": "oklch-color-picker",
+    "icon": "tune",
+    "color": "purple",
+    "category": "Color & Design Tools",
+    "description": "Pick colors in OKLCH and convert HEX, RGB and HSL to OKLCH, P3, Lab and LCH. See the sRGB and P3 gamut edges and build a 50 to 950 palette."
+  },
+  {
+    "name": "Word Counter",
+    "slug": "word-counter",
+    "icon": "numbers",
+    "color": "green",
+    "category": "Text & File Tools",
+    "description": "Count words, characters, sentences, and paragraphs with live reading-time and keyword stats."
+  },
+  {
+    "name": "Case Converter",
+    "slug": "case-converter",
+    "icon": "text_fields",
+    "color": "orange",
+    "category": "Text & File Tools",
+    "description": "Convert text between uppercase, lowercase, title case, sentence case, camelCase, snake_case, and more."
+  },
+  {
+    "name": "Lorem Ipsum Generator",
+    "slug": "lorem-ipsum",
+    "icon": "notes",
+    "color": "stone",
+    "category": "Text & File Tools",
+    "description": "Generate Lorem Ipsum placeholder text by words, sentences, or paragraphs for layouts and drafts."
+  },
+  {
+    "name": "File Size Calculator",
+    "slug": "file-size-calc",
+    "icon": "calculate",
+    "color": "blue",
+    "category": "Text & File Tools",
+    "description": "Check the size of files or pasted text, and convert bytes, KB, MB, GB and TB in binary or decimal units."
+  },
+  {
+    "name": "QR Code Generator",
+    "slug": "qr-generator",
+    "icon": "qr_code_2",
+    "color": "violet",
+    "category": "QR & Barcode Tools",
+    "description": "Free QR code generator for links, Wi-Fi, contacts, email, SMS, WhatsApp, locations, events and more. Custom colors, shapes, logos and frames with PNG, SVG and PDF download. Runs entirely in your browser."
+  },
+  {
+    "name": "Barcode Generator",
+    "slug": "barcode-generator",
+    "icon": "barcode",
+    "color": "indigo",
+    "category": "QR & Barcode Tools",
+    "description": "Free barcode generator for EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF-14, Codabar, MSI, Pharmacode, Data Matrix, PDF417 and Aztec. Check digits calculated automatically; download PNG or SVG."
+  },
+  {
+    "name": "QR & Barcode Scanner",
+    "slug": "qr-barcode-scanner",
+    "icon": "qr_code_scanner",
+    "color": "purple",
+    "category": "QR & Barcode Tools",
+    "description": "Free online QR code and barcode scanner. Read QR, EAN, UPC, Code 128, Code 39, Data Matrix, PDF417 and Aztec codes from an image, screenshot or your camera. Links are checked and never opened automatically; everything runs in your browser."
+  },
+  {
+    "name": "Browser PDF Editor",
+    "slug": "pdf-editor",
+    "icon": "picture_as_pdf",
+    "color": "red",
+    "category": "PDF Tools",
+    "description": "A blazing-fast, 100% private PDF editor powered by Rust + WebAssembly. View, annotate, merge, compress, OCR and sign PDFs entirely on your device."
+  },
+  {
+    "name": "Merge PDF",
+    "slug": "merge-pdf",
+    "icon": "library_add",
+    "color": "red",
+    "category": "PDF Tools",
+    "description": "Combine multiple PDF files into a single document. Drag to reorder pages before exporting — all in your browser."
+  },
+  {
+    "name": "Split PDF",
+    "slug": "split-pdf",
+    "icon": "call_split",
+    "color": "orange",
+    "category": "PDF Tools",
+    "description": "Divide a PDF into multiple smaller files by page ranges you type — each range becomes its own standalone PDF."
+  },
+  {
+    "name": "Compress PDF",
+    "slug": "compress-pdf",
+    "icon": "compress",
+    "color": "green",
+    "category": "PDF Tools",
+    "description": "Reduce PDF file size while maintaining acceptable quality. Choose a compression level and download the smaller file."
+  },
+  {
+    "name": "Flatten PDF",
+    "slug": "flatten-pdf",
+    "icon": "layers_clear",
+    "color": "indigo",
+    "category": "PDF Tools",
+    "description": "Turn fillable PDF forms, comments, signatures and layers into a plain, non-editable PDF. Choose what to flatten, or turn every page into an image."
+  },
+  {
+    "name": "PDF Header & Footer",
+    "slug": "pdf-header-footer",
+    "icon": "vertical_split",
+    "color": "blue",
+    "category": "PDF Tools",
+    "description": "Change, add or restyle the header and footer on every page of a PDF. Keeps the original font, or pick a template. Page numbers like Page 3 of 12 update on every page."
+  },
+  {
+    "name": "Flipkart & Meesho Label Crop",
+    "slug": "flipkart-meesho-label-crop",
+    "icon": "local_shipping",
+    "color": "amber",
+    "category": "PDF Tools",
+    "description": "Crop Flipkart and Meesho shipping label PDFs for 4x6 thermal printers. Cuts off the tax invoice and keeps only the label, with barcodes kept sharp."
+  },
+  {
+    "name": "PDF to JPG",
+    "slug": "pdf-to-jpg",
+    "icon": "image",
+    "color": "blue",
+    "category": "PDF Tools",
+    "description": "Convert PDF pages into high-quality JPG images. Export individual pages or the entire document as a set of images."
+  },
+  {
+    "name": "PDF to Text",
+    "slug": "pdf-to-text",
+    "icon": "text_snippet",
+    "color": "teal",
+    "category": "PDF Tools",
+    "description": "Extract plain text from a PDF document. Copy the text or download it as a .txt file — no OCR needed for digital PDFs."
+  },
+  {
+    "name": "JPG to PDF",
+    "slug": "jpg-to-pdf",
+    "icon": "picture_as_pdf",
+    "color": "amber",
+    "category": "PDF Tools",
+    "description": "Convert one or more JPG images into a single PDF document. Arrange pages, set margins, and download the result."
+  },
+  {
+    "name": "Audio Trimmer",
+    "slug": "audio-trimmer",
+    "icon": "content_cut",
+    "color": "teal",
+    "category": "Audio Tools",
+    "description": "Cut and trim MP3, WAV, M4A, OGG and FLAC audio on a zoomable waveform. Add fades, make iPhone and Android ringtones, and export MP3, WAV, M4A or M4R without uploading."
+  },
+  {
+    "name": "Text to Speech",
+    "slug": "text-to-speech",
+    "icon": "record_voice_over",
+    "color": "teal",
+    "category": "Audio Tools",
+    "description": "Turn text into natural speech with an AI voice that runs on your device. Import TXT, PDF or DOCX, add pauses, follow along as it reads, and download MP3 or WAV. Free, no sign-up, nothing uploaded."
+  }
+]
