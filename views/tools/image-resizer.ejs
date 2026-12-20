@@ -1,0 +1,30 @@
+
+<div class="<%= ui.card %>">
+
+<label class="<%= ui.label %>">Upload Image</label>
+<input id="image-file" type="file" accept="image/*" class="w-full mb-4">
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div>
+<label class="<%= ui.label %>">Width (px)</label>
+<input id="width" type="number" min="1" max="8192" class="<%= ui.input %> w-full">
+</div>
+<div>
+<label class="<%= ui.label %>">Height (px)</label>
+<input id="height" type="number" min="1" max="8192" class="<%= ui.input %> w-full">
+</div>
+</div>
+<label class="<%= ui.label %>">
+<input id="ratio" type="checkbox" checked> Maintain Aspect Ratio
+</label>
+<img id="preview" class="max-w-full max-h-64 mx-auto rounded-2xl mb-4" hidden>
+<button id="convert" class="<%= ui.primary %>">Resize & Download</button>
+<div class="flex gap-2 mt-4">
+
+<button id="reset" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+
+<script src="/js/tools/step6-tools.js"></script>

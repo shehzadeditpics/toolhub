@@ -1,0 +1,17 @@
+
+<div class="<%= ui.card %>">
+
+<label class="<%= ui.label %>">Markdown Input</label>
+<textarea id="md-input" class="<%= ui.area %>" placeholder="# Hello World"></textarea>
+<label class="<%= ui.label %> mt-4">HTML Output</label>
+<textarea id="result" class="<%= ui.area %>" readonly></textarea>
+<div class="flex gap-2 mt-4">
+<button id="copy" class="<%= ui.primary %>">Copy Result</button>
+<button id="reset" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+<script src="/js/vendor/markdown-it.min.js"></script>
+<script src="/js/tools/step6-tools.js"></script>

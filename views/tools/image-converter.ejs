@@ -1,0 +1,23 @@
+
+<div class="<%= ui.card %>">
+
+<label class="<%= ui.label %>">Upload Image</label>
+<input id="image-file" type="file" accept="image/*" class="w-full mb-4">
+<label class="<%= ui.label %>">Output Format</label>
+<select id="format" class="<%= ui.input %> w-full mb-4">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select>
+<img id="preview" class="max-w-full max-h-64 mx-auto rounded-2xl mb-4" hidden>
+<button id="convert" class="<%= ui.primary %>">Convert & Download</button>
+<div class="flex gap-2 mt-4">
+
+<button id="reset" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+
+<script src="/js/tools/step6-tools.js"></script>

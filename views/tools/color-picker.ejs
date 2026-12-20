@@ -1,0 +1,17 @@
+
+<div class="<%= ui.card %>">
+
+<label class="<%= ui.label %>">Choose Color</label>
+<input type="color" id="cp-color" value="#6366f1" class="w-full h-16">
+<div id="cp-preview" class="h-40 rounded-2xl my-4"></div>
+<textarea id="result" class="<%= ui.area %>" readonly></textarea>
+<div class="flex gap-2 mt-4">
+<button id="copy" class="<%= ui.primary %>">Copy Result</button>
+<button id="reset" class="<%= ui.ghost %>">Reset</button>
+</div>
+<p id="status" class="text-sm mt-3" aria-live="polite"></p>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script>
+
+<script src="/js/tools/step6-tools.js"></script>
