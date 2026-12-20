@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+            <main class="flex-grow flex flex-col items-center w-full">
+                <article class="w-full px-4 sm:px-8 max-w-3xl mx-auto pt-10 pb-16 md:pt-14">
+                    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-text-main dark:text-white mb-2"><%= page.title %></h1>
+                    <% if (page.updated) { %><p class="text-sm text-text-sub dark:text-gray-400 mb-8">Last updated: <%= page.updated %></p><% } else { %><div class="mb-8"></div><% } %>
+                    <% page.sections.forEach(function (sec) { %>
+                        <h2 class="text-xl font-bold text-text-main dark:text-white mt-8 mb-3"><%= sec.h %></h2>
+                        <% sec.p.forEach(function (para) { %>
+                            <p class="text-text-sub dark:text-gray-400 leading-relaxed mb-3"><%= para %></p>
+                        <% }) %>
+                    <% }) %>
+                    <% if (locals.showHomeLink) { %>
+                        <a href="/" class="inline-flex mt-8 h-10 items-center px-6 rounded-full bg-primary text-text-main font-semibold text-sm">Home</a>
+                    <% } %>
+                </article>
+            </main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>
