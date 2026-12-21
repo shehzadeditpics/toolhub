@@ -1,0 +1,123 @@
+<link rel="stylesheet" href="/js/vendor/cropper.min.css">
+
+<div class="<%= ui.card %>">
+
+<h2 class="text-2xl font-bold text-center mb-2">
+Crop Images to Square or Any Ratio
+</h2>
+
+<p class="text-sm text-center text-text-sub dark:text-gray-400 mb-6">
+Crop, rotate and flip images online without watermark.
+</p>
+
+<label class="<%= ui.label %>">Upload Image</label>
+<input id="crop-file" type="file"
+accept="image/jpeg,image/png,image/webp"
+class="w-full mb-4">
+
+<div id="crop-editor" hidden>
+
+<div class="rounded-2xl overflow-hidden"
+style="height:380px;background:#ddd">
+<img id="crop-image" style="display:block;max-width:100%">
+</div>
+
+<div id="crop-ratios" class="flex flex-wrap gap-2 my-4">
+<% [['Free','free'],['1:1','1'],['16:9','1.7777777778'],['4:3','1.3333333333'],['2:3','0.6666666667']].forEach(function(r,i){ %>
+<button type="button"
+data-ratio="<%= r[1] %>"
+class="<%= i===0 ? ui.primary : ui.ghost %>">
+<%= r[0] %>
+</button>
+<% }); %>
+</div>
+
+<div class="rounded-2xl bg-background-light dark:bg-background-dark p-4 mb-4">
+
+<h3 class="font-bold mb-3">Actions</h3>
+
+<div class="grid grid-cols-2 gap-2">
+
+<button id="rotate-left" class="<%= ui.ghost %>">
+<span class="material-symbols-outlined">rotate_left</span>
+Rotate
+</button>
+
+<button id="rotate-right" class="<%= ui.ghost %>">
+<span class="material-symbols-outlined">rotate_right</span>
+Rotate
+</button>
+
+<button id="flip-x" class="<%= ui.ghost %>">
+<span class="material-symbols-outlined">swap_horiz</span>
+Flip
+</button>
+
+<button id="flip-y" class="<%= ui.ghost %>">
+<span class="material-symbols-outlined">swap_vert</span>
+Flip
+</button>
+
+<button id="zoom-in" class="<%= ui.ghost %>">
+<span class="material-symbols-outlined">zoom_in</span>
+Zoom In
+</button>
+
+<button id="zoom-out" class="<%= ui.ghost %>">
+<span class="material-symbols-outlined">zoom_out</span>
+Zoom Out
+</button>
+
+</div>
+
+<button id="crop-reset"
+class="<%= ui.ghost %> w-full mt-3">
+Reset
+</button>
+
+</div>
+
+<div class="rounded-2xl bg-background-light dark:bg-background-dark p-4">
+
+<div class="flex justify-between items-center mb-3">
+<h3 class="font-bold">Preview</h3>
+<span id="crop-size" class="text-xs"></span>
+</div>
+
+<div class="rounded-2xl flex justify-center items-center overflow-hidden mb-4"
+style="min-height:220px;background:#e5e7eb">
+
+<canvas id="crop-preview"
+style="max-width:100%;max-height:260px;object-fit:contain">
+</canvas>
+
+</div>
+
+<label class="<%= ui.label %>">Download Format</label>
+
+<select id="crop-format" class="<%= ui.input %> w-full mb-4">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select>
+
+<button id="crop-download" class="<%= ui.primary %> w-full">
+<span class="material-symbols-outlined">download</span>
+Download
+</button>
+
+<button id="crop-new" class="<%= ui.ghost %> w-full mt-2">
+Upload New Image
+</button>
+
+</div>
+</div>
+
+<p id="crop-status" class="text-sm mt-3" aria-live="polite"></p>
+
+<%- include('_note') %>
+
+</div>
+
+<script src="/js/vendor/cropper.min.js"></script>
+<script src="/js/tools/image-cropper-pro.js"></script>
