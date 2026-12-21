@@ -14,6 +14,18 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const paths = ['/', '/tools', '/about', '/contact', '/privacy-policy', '/terms', '/cookie-policy', '/disclaimer',
+    ...categories.map((c) => `/category/${c.slug}`),
+    ...tools.map((t) => `/tools/${t.slug}`)];
+  const urls = paths.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join('');
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
+});
+
 app.get('/', (req, res) => res.render('index', { tools }));
 
 app.get('/tools/:slug', (req, res) => {
