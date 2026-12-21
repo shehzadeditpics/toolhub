@@ -1,0 +1,30 @@
+<div class="<%= ui.card %>">
+<div id="drop" class="border-2 border-dashed rounded-2xl p-6 text-center mb-4 cursor-pointer">
+<p class="font-medium">Drop an image here or tap to upload</p>
+<p class="text-sm opacity-70">JPG, PNG or WEBP. Analysed privately in your browser, nothing is uploaded.</p>
+<input id="file" type="file" accept="image/*" hidden>
+</div>
+<p id="status" class="text-sm mb-2" aria-live="polite"></p>
+
+<div id="result" hidden>
+<img id="preview" alt="Uploaded image" class="max-h-64 mx-auto rounded-2xl mb-4">
+<div id="verdict" class="text-xl font-semibold"></div>
+<div class="h-3 rounded bg-gray-200 overflow-hidden my-2"><div id="meter" class="h-3 bg-purple-600" style="width:0%"></div></div>
+<p class="text-sm opacity-70">AI likelihood estimate: <span id="score"></span>/100. This is a probability-style estimate, not proof.</p>
+
+<h3 class="<%= ui.label %> mt-4">Evidence</h3>
+<ul id="evidence" class="space-y-2 text-sm"></ul>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+<div><p class="<%= ui.label %>">ELA heatmap (centre crop)</p><canvas id="ela" class="w-full rounded-xl bg-gray-100"></canvas></div>
+<div><p class="<%= ui.label %>">Frequency spectrum</p><canvas id="spec" class="w-full rounded-xl bg-gray-100"></canvas></div>
+</div>
+
+<div class="flex flex-wrap gap-2 mt-4">
+<button id="report" class="<%= ui.primary %>">Download report (JSON)</button>
+<button id="reset" class="<%= ui.ghost %>">Reset</button>
+</div>
+</div>
+<%- include('_note') %>
+</div>
+<script src="/js/tools/ai-image-detector.js"></script>
