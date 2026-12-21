@@ -8,6 +8,13 @@ const pages = require('./data/pages');
 const ui = require('./data/ui');
 
 const app = express();
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+const escapeXml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 app.locals.site = site;
 app.locals.ui = ui;
 app.set('view engine', 'ejs');
@@ -22,7 +29,7 @@ app.get('/sitemap.xml', (req, res) => {
   const paths = ['/', '/tools', '/about', '/contact', '/privacy-policy', '/terms', '/cookie-policy', '/disclaimer',
     ...categories.map((c) => `/category/${c.slug}`),
     ...tools.map((t) => `/tools/${t.slug}`)];
-  const urls = paths.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join('');
+  const urls = [...new Set(paths)].map((p) => `<url><loc>${escapeXml(site.url + p)}</loc></url>`).join('');
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
 });
 
@@ -68,7 +75,7 @@ app.get('/category/:slug', (req, res, next) => {
 
 app.get(['/about', '/contact', '/privacy-policy', '/terms', '/cookie-policy', '/disclaimer'], (req, res) => {
   const slug = req.path.replace(/^\/|\/$/g, '');
-  const page = pages[slug](site);
+  const page = pages[slug.toLowerCase()](site);
   res.render('page', { tools, page, meta: { title: `${page.title} | ${site.name}`, description: page.description, path: req.path } });
 });
 
@@ -84,5 +91,15 @@ app.use((req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (res.headersSent) return next(err);
+  res.status(500).type('text/plain').send('Internal server error. Please try again later.');
+});
+
+const PORT = Number(process.env.PORT || 3000);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) throw new Error('Invalid PORT');
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
+}
+module.exports = app;
