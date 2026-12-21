@@ -1,0 +1,17 @@
+<div class="<%= ui.card %>">
+    <label for="cp-file" class="<%= ui.label %>">PDF file</label>
+    <input id="cp-file" type="file" accept="application/pdf" class="block w-full mb-3 text-sm text-text-main dark:text-white">
+    <label class="block mb-3 text-sm text-text-main dark:text-white">Compression
+        <select id="cp-level" class="w-full h-10 px-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+            <option value="safe">Safe (no quality loss, small saving)</option>
+            <option value="150,0.75">Good quality (pages become images)</option>
+            <option value="110,0.6" selected>Balanced (pages become images)</option>
+            <option value="80,0.45">Smallest (pages become images)</option>
+        </select>
+    </label>
+    <label class="flex gap-2 mb-3 text-sm text-text-main dark:text-white"><input id="cp-gray" type="checkbox"> Black and white (image levels only)</label>
+    <div id="cp-status" role="status" aria-live="polite" class="mb-3 text-sm text-text-main dark:text-white"></div>
+    <button id="cp-go" type="button" class="<%= ui.primary %>">Compress PDF</button>
+    <%- include('_note') %>
+</div>
+<script src="/js/vendor/pdf-lib.min.js"></script><script src="/js/tools/compress-pdf.js"></script>

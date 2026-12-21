@@ -1,0 +1,13 @@
+<div class="<%= ui.card %>">
+    <label for="fp-file" class="<%= ui.label %>">PDF file</label>
+    <input id="fp-file" type="file" accept="application/pdf" class="block w-full mb-3 text-sm text-text-main dark:text-white">
+    <div class="space-y-2 mb-3 text-sm text-text-main dark:text-white">
+        <label class="flex gap-2"><input type="radio" name="fp-mode" value="forms" checked> Form fields only (text stays selectable)</label>
+        <label class="flex gap-2"><input type="radio" name="fp-mode" value="image"> Everything to image (forms, stamps, notes)</label>
+        <label class="block">Image quality<select id="fp-dpi" class="w-full h-10 px-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"><option value="100">100 DPI (small file)</option><option value="150" selected>150 DPI</option><option value="220">220 DPI (sharp)</option></select></label>
+    </div>
+    <div id="fp-status" role="status" aria-live="polite" class="mb-3 text-sm text-text-main dark:text-white"></div>
+    <button id="fp-go" type="button" class="<%= ui.primary %>">Flatten PDF</button>
+    <%- include('_note') %>
+</div>
+<script src="/js/vendor/pdf-lib.min.js"></script><script src="/js/tools/flatten-pdf.js"></script>

@@ -1,0 +1,20 @@
+<div class="<%= ui.card %>">
+    <label id="jp-drop" for="jp-file" class="block text-center p-6 mb-4 rounded-2xl border-2 border-dashed border-gray-300 dark:border-zinc-700 cursor-pointer text-text-main dark:text-white">Tap or drop images (JPG, PNG, WebP)
+        <input id="jp-file" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">
+    </label>
+    <div id="jp-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4"></div>
+    <div class="grid grid-cols-2 gap-2 mb-3 text-sm text-text-main dark:text-white">
+        <label>Page size<select id="jp-size" class="w-full h-10 px-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Same as image</option></select></label>
+        <label>Orientation<select id="jp-orient" class="w-full h-10 px-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Landscape</option></select></label>
+        <label>Margin<select id="jp-margin" class="w-full h-10 px-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"><option value="0">None</option><option value="20" selected>Small</option><option value="40">Large</option></select></label>
+        <label>Quality<select id="jp-quality" class="w-full h-10 px-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900"><option value="0.95">High</option><option value="0.8" selected>Medium</option><option value="0.6">Small file</option></select></label>
+    </div>
+    <input id="jp-name" type="text" value="images" aria-label="Output file name" class="w-full h-10 px-4 mb-3 rounded-full border border-gray-300 dark:border-zinc-700 bg-transparent text-text-main dark:text-white">
+    <div id="jp-status" role="status" aria-live="polite" class="mb-3 text-sm text-text-main dark:text-white"></div>
+    <div class="flex flex-wrap gap-2">
+        <button id="jp-clear" type="button" class="<%= ui.ghost %>">Clear</button>
+        <button id="jp-go" type="button" class="<%= ui.primary %>">Create PDF</button>
+    </div>
+    <%- include('_note') %>
+</div>
+<script src="/js/vendor/pdf-lib.min.js"></script><script src="/js/tools/jpg-to-pdf.js"></script>

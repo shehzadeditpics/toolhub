@@ -1,0 +1,21 @@
+<div class="<%= ui.card %>">
+    <label for="hf-file" class="<%= ui.label %>">PDF file</label>
+    <input id="hf-file" type="file" accept="application/pdf" class="block w-full mb-3 text-sm text-text-main dark:text-white">
+    <p class="mb-2 text-sm text-text-sub dark:text-gray-400">Use {page}, {total}, {date}, {file}</p>
+    <div id="hf-texts" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 text-sm text-text-main dark:text-white">
+        <% ['Header left','Header center','Header right','Footer left','Footer center','Footer right'].forEach((t, i) => { %>
+        <input type="text" dir="auto" aria-label="<%= t %>" placeholder="<%= t %>" value="<%= i === 4 ? 'Page {page} of {total}' : '' %>" class="w-full h-10 px-3 rounded-xl border border-gray-300 dark:border-zinc-700 bg-transparent">
+        <% }) %>
+    </div>
+    <div class="grid grid-cols-2 gap-2 mb-3 text-sm text-text-main dark:text-white">
+        <label>Font size<input id="hf-size" type="number" min="6" max="48" value="11" class="w-full h-10 px-3 rounded-xl border border-gray-300 dark:border-zinc-700 bg-transparent"></label>
+        <label>Margin<input id="hf-margin" type="number" min="0" max="100" value="24" class="w-full h-10 px-3 rounded-xl border border-gray-300 dark:border-zinc-700 bg-transparent"></label>
+        <label>Start on page<input id="hf-from" type="number" min="1" value="1" class="w-full h-10 px-3 rounded-xl border border-gray-300 dark:border-zinc-700 bg-transparent"></label>
+        <label>First number<input id="hf-first" type="number" min="0" value="1" class="w-full h-10 px-3 rounded-xl border border-gray-300 dark:border-zinc-700 bg-transparent"></label>
+        <label>Colour<input id="hf-color" type="color" value="#000000" class="w-full h-10"></label>
+    </div>
+    <div id="hf-status" role="status" aria-live="polite" class="mb-3 text-sm text-text-main dark:text-white"></div>
+    <button id="hf-go" type="button" class="<%= ui.primary %>">Add header / footer</button>
+    <%- include('_note') %>
+</div>
+<script src="/js/vendor/pdf-lib.min.js"></script><script src="/js/tools/pdf-header-footer.js"></script>

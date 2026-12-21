@@ -1,0 +1,14 @@
+<div class="<%= ui.card %>">
+    <label for="fh-in" class="<%= ui.label %>">Flutter widget code</label>
+    <textarea id="fh-in" rows="12" spellcheck="false" class="w-full p-3 mb-3 rounded-2xl border border-gray-300 dark:border-zinc-700 bg-transparent font-mono text-sm text-text-main dark:text-white" placeholder="Column(children: [Text('Hello'), ElevatedButton(onPressed: () {}, child: Text('OK'))])"></textarea>
+    <div class="flex flex-wrap gap-2 mb-3">
+        <button id="fh-go" type="button" class="<%= ui.primary %>">Convert</button>
+        <button id="fh-copy" type="button" class="<%= ui.ghost %>">Copy</button>
+        <button id="fh-save" type="button" class="<%= ui.ghost %>">Download .html</button>
+    </div>
+    <div id="fh-status" role="status" aria-live="polite" class="mb-3 text-sm text-text-main dark:text-white"></div>
+    <textarea id="fh-out" rows="12" readonly aria-label="HTML code" class="w-full p-3 mb-3 rounded-2xl border border-gray-300 dark:border-zinc-700 bg-transparent font-mono text-sm text-text-main dark:text-white"></textarea>
+    <iframe id="fh-view" sandbox="" title="Preview" class="w-full h-80 rounded-2xl bg-white border border-gray-300 dark:border-zinc-700"></iframe>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/flutter-to-html.js"></script>

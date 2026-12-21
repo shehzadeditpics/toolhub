@@ -1,0 +1,16 @@
+<div class="<%= ui.card %>">
+    <label id="mp-drop" for="mp-file" class="block text-center p-6 mb-4 rounded-2xl border-2 border-dashed border-gray-300 dark:border-zinc-700 cursor-pointer text-text-main dark:text-white">Tap or drop PDF files here
+        <input id="mp-file" type="file" accept="application/pdf" multiple class="sr-only">
+    </label>
+    <ul id="mp-list" class="space-y-3 mb-4"></ul>
+    <label for="mp-name" class="<%= ui.label %>">Output file name</label>
+    <input id="mp-name" type="text" value="merged" class="w-full h-10 px-4 mb-3 rounded-full border border-gray-300 dark:border-zinc-700 bg-transparent text-text-main dark:text-white">
+    <div id="mp-status" role="status" aria-live="polite" class="mb-3 text-sm text-text-main dark:text-white"></div>
+    <div class="flex flex-wrap gap-2">
+        <button id="mp-sort" type="button" class="<%= ui.ghost %>">Sort A-Z</button>
+        <button id="mp-clear" type="button" class="<%= ui.ghost %>">Clear</button>
+        <button id="mp-merge" type="button" class="<%= ui.primary %>">Merge PDF</button>
+    </div>
+    <%- include('_note') %>
+</div>
+<script src="/js/vendor/pdf-lib.min.js"></script><script src="/js/tools/merge-pdf.js"></script>

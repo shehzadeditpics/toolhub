@@ -1,0 +1,14 @@
+<div class="<%= ui.card %>">
+    <label for="hf2-in" class="<%= ui.label %>">HTML</label>
+    <textarea id="hf2-in" rows="10" spellcheck="false" class="w-full p-3 mb-3 rounded-2xl border border-gray-300 dark:border-zinc-700 bg-transparent font-mono text-sm text-text-main dark:text-white" placeholder='<div style="padding:16px"><h1>Hello</h1><button>OK</button></div>'></textarea>
+    <input id="hf2-name" type="text" value="MyWidget" aria-label="Widget class name" class="w-full h-10 px-4 mb-3 rounded-full border border-gray-300 dark:border-zinc-700 bg-transparent text-text-main dark:text-white">
+    <div class="flex flex-wrap gap-2 mb-3">
+        <button id="hf2-go" type="button" class="<%= ui.primary %>">Convert</button>
+        <button id="hf2-copy" type="button" class="<%= ui.ghost %>">Copy</button>
+        <button id="hf2-save" type="button" class="<%= ui.ghost %>">Download .dart</button>
+    </div>
+    <div id="hf2-status" role="status" aria-live="polite" class="mb-3 text-sm text-text-main dark:text-white"></div>
+    <textarea id="hf2-out" rows="16" readonly aria-label="Flutter code" class="w-full p-3 rounded-2xl border border-gray-300 dark:border-zinc-700 bg-transparent font-mono text-sm text-text-main dark:text-white"></textarea>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/html-to-flutter.js"></script>
