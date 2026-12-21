@@ -75,9 +75,9 @@
     }
 
     var rootObjs;
-    if (Array.isArray(json)) { rootObjs = json.filter(function (x) { return kindOf(x) === 'map'; }); if (!rootObjs.length) throw new Error('Array mein koi object nahi mila'); }
+    if (Array.isArray(json)) { rootObjs = json.filter(function (x) { return kindOf(x) === 'map'; }); if (!rootObjs.length) throw new Error('The array contains no objects'); }
     else if (kindOf(json) === 'map') rootObjs = [json];
-    else throw new Error('Root JSON object ya objects ka array hona chahiye');
+    else throw new Error('Root JSON must be an object or an array of objects');
     build(pascal(rootName || 'Root'), rootObjs);
     var root = classes[classes.length - 1];
 

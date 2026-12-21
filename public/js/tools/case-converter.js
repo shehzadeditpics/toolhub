@@ -5,7 +5,7 @@
     b.addEventListener('click', function () { mode = b.getAttribute('data-case'); run(); TW.status(st, 'ok', 'Converted: ' + b.textContent.trim()); });
   });
   inp.addEventListener('input', run);
-  $('case-clear').onclick = function () { inp.value = out.value = ''; mode = null; TW.status(st, 'idle', 'Text likho aur ek style chuno.'); };
-  $('case-copy').onclick = function () { if (out.value) TW.copy(out.value, function () { TW.status(st, 'ok', 'Copy ho gaya'); }); };
-  TW.status(st, 'idle', 'Text likho aur ek style chuno.');
+  $('case-clear').onclick = function () { inp.value = out.value = ''; mode = null; TW.status(st, 'idle', 'Enter text and choose a style.'); };
+  $('case-copy').onclick = function () { if (out.value) TW.copy(out.value, function () { TW.status(st, 'ok', 'Copied to clipboard'); }); };
+  TW.status(st, 'idle', 'Enter text and choose a style.');
 })();

@@ -7,6 +7,6 @@
     TW.status(st, 'ok', n + (n === 1 ? ' UUID' : ' UUIDs') + ' generated (v4)');
   }
   $('uuid-gen').onclick = gen;
-  $('uuid-copy').onclick = function () { if (out.value) TW.copy(out.value, function () { TW.status(st, 'ok', 'Copy ho gaya'); }); };
+  $('uuid-copy').onclick = function () { if (out.value) TW.copy(out.value, function () { TW.status(st, 'ok', 'Copied to clipboard'); }); };
   gen();
 })();

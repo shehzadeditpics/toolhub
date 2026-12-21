@@ -23,7 +23,7 @@
 
   function process(minify) {
     var r = JsonCore.run(input.value, opts(minify));
-    if (r.empty) { output.value = ''; setStatus('idle', 'JSON paste karo ya type karo.'); return; }
+    if (r.empty) { output.value = ''; setStatus('idle', 'Paste or type JSON.'); return; }
     if (!r.ok) {
       output.value = '';
       var e = r.error;
@@ -40,7 +40,7 @@
     clearTimeout(t);
     t = setTimeout(function () {
       var r = JsonCore.run(input.value, opts(false));
-      if (r.empty) setStatus('idle', 'JSON paste karo ya type karo.');
+      if (r.empty) setStatus('idle', 'Paste or type JSON.');
       else if (r.ok) setStatus('ok', 'Valid JSON');
       else setStatus('err', 'Invalid JSON: ' + r.error.message + (r.error.line ? ' (line ' + r.error.line + ', column ' + r.error.col + ')' : ''));
     }, 300);
@@ -49,11 +49,11 @@
   $('btn-format').addEventListener('click', function () { process(false); });
   $('btn-minify').addEventListener('click', function () { process(true); });
   $('btn-sample').addEventListener('click', function () { input.value = SAMPLE; process(false); });
-  $('btn-clear').addEventListener('click', function () { input.value = ''; output.value = ''; setStatus('idle', 'JSON paste karo ya type karo.'); input.focus(); });
+  $('btn-clear').addEventListener('click', function () { input.value = ''; output.value = ''; setStatus('idle', 'Paste or type JSON.'); input.focus(); });
 
   $('btn-copy').addEventListener('click', function () {
     if (!output.value) return;
-    var done = function () { setStatus('ok', 'Copy ho gaya'); };
+    var done = function () { setStatus('ok', 'Copied to clipboard'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(output.value).then(done, fallback);
     else fallback();
     function fallback() { output.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
@@ -68,5 +68,5 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
 
-  setStatus('idle', 'JSON paste karo ya type karo.');
+  setStatus('idle', 'Paste or type JSON.');
 })();

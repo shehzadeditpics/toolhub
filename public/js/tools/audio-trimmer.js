@@ -17,14 +17,14 @@
   $('at-file').addEventListener('change', function () {
     var f = this.files[0]; if (!f) return; stop();
     fileName = f.name.replace(/\.[^.]+$/, '') || 'audio';
-    TW.status(st, 'idle', 'File load ho rahi hai...');
+    TW.status(st, 'idle', 'Loading file...');
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     f.arrayBuffer().then(function (ab) { return ctx.decodeAudioData(ab); }).then(function (b) {
       buffer = b; dur = b.duration; channels = []; for (var c = 0; c < b.numberOfChannels; c++) channels.push(b.getChannelData(c));
       ['at-start', 'at-end'].forEach(function (id) { $(id).max = dur; $(id).step = 0.01; });
       $('at-start').value = 0; $('at-end').value = dur; $('at-ui').classList.remove('hidden'); draw();
       TW.status(st, 'ok', f.name + ' · ' + AudioCore.fmtTime(dur) + ' · ' + b.sampleRate + ' Hz · ' + b.numberOfChannels + ' ch');
-    }).catch(function () { TW.status(st, 'err', 'Is file ko decode nahi kar paye. MP3, WAV, M4A, OGG try karo.'); });
+    }).catch(function () { TW.status(st, 'err', 'Could not decode this file. Try MP3, WAV, M4A or OGG.'); });
   });
   ['at-start', 'at-end'].forEach(function (id) { $(id).addEventListener('input', function () { stop(); draw(); }); });
   $('at-play').onclick = function () {
@@ -34,11 +34,11 @@
     src.onended = stop; src.start(0, s[0], s[1] - s[0]); playing = src; this.textContent = 'Stop';
   };
   $('at-save').onclick = function () {
-    var s = sel(); if (s[1] - s[0] < 0.01) return TW.status(st, 'err', 'Selection bahut chhota hai.');
+    var s = sel(); if (s[1] - s[0] < 0.01) return TW.status(st, 'err', 'The selection is too short.');
     var wav = AudioCore.encodeWav(AudioCore.slice(channels, buffer.sampleRate, s[0], s[1]), buffer.sampleRate);
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })); a.download = fileName + '-trimmed.wav';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    TW.status(st, 'ok', 'WAV save ho gaya (' + Math.round(wav.byteLength / 1024) + ' KB)');
+    TW.status(st, 'ok', 'WAV saved (' + Math.round(wav.byteLength / 1024) + ' KB)');
   };
-  TW.status(st, 'idle', 'Audio file chuno (MP3, WAV, M4A, OGG).');
+  TW.status(st, 'idle', 'Choose an audio file (MP3, WAV, M4A, OGG).');
 })();

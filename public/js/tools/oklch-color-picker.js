@@ -5,7 +5,7 @@
     $('ok-Lv').textContent = L.toFixed(3); $('ok-Cv').textContent = C.toFixed(3); $('ok-Hv').textContent = H.toFixed(1);
     $('ok-swatch').style.background = h; $('ok-hex').value = h; $('ok-css').value = O.css(L, C, H);
     $('ok-rgb').value = 'rgb(' + r.rgb.join(', ') + ')';
-    TW.status($('ok-status'), r.inGamut ? 'ok' : 'idle', r.inGamut ? 'Color sRGB ke andar hai' : 'Ye color sRGB se bahar hai. Dikhaya gaya HEX sabse nazdeeki sRGB color hai (max chroma ' + r.chroma.toFixed(3) + ').');
+    TW.status($('ok-status'), r.inGamut ? 'ok' : 'idle', r.inGamut ? 'Color is inside the sRGB gamut' : 'This color is outside sRGB. The HEX shown is the closest sRGB color (max chroma ' + r.chroma.toFixed(3) + ').');
   }
   $('ok-hex').addEventListener('input', function () {
     var m = this.value.trim().match(/^#?([0-9a-f]{6})$/i); if (!m) return;
@@ -15,7 +15,7 @@
   });
   ['ok-L', 'ok-C', 'ok-H'].forEach(function (id) { $(id).addEventListener('input', fromSliders); });
   document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () { TW.copy($('ok-' + b.getAttribute('data-copy')).value, function () { TW.status($('ok-status'), 'ok', 'Copy ho gaya'); }); });
+    b.addEventListener('click', function () { TW.copy($('ok-' + b.getAttribute('data-copy')).value, function () { TW.status($('ok-status'), 'ok', 'Copied to clipboard'); }); });
   });
   fromSliders();
 })();

@@ -8,7 +8,7 @@
   }
   function update() {
     var fg = ContrastCore.parseHex($('cc-fg').value), bg = ContrastCore.parseHex($('cc-bg').value), res = $('cc-result');
-    if (!fg || !bg) { $('cc-ratio').textContent = '--'; res.innerHTML = ''; TW.status($('cc-status'), 'err', 'Valid hex color daalo (jaise #1c1c0d).'); return; }
+    if (!fg || !bg) { $('cc-ratio').textContent = '--'; res.innerHTML = ''; TW.status($('cc-status'), 'err', 'Enter a valid HEX color (for example #1c1c0d).'); return; }
     TW.status($('cc-status'), 'idle', 'WCAG 2.1 contrast ratio');
     var r = ContrastCore.ratio(fg, bg), g = ContrastCore.grades(r);
     $('cc-ratio').textContent = (Math.floor(r * 100) / 100).toFixed(2) + ' : 1';
