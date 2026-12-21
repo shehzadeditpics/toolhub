@@ -1,0 +1,234 @@
+<style>
+#qr-studio{display:grid;gap:16px}
+#qr-studio .qr-card{padding:18px;border:1px solid #e1e3e8;border-radius:22px;background:#fff}
+.dark #qr-studio .qr-card{background:#18181b;border-color:#38383e}
+#qr-studio h3{font-size:16px;font-weight:700;margin-bottom:12px}
+#qr-studio .chips{display:flex;flex-wrap:wrap;gap:7px}
+#qr-studio button{cursor:pointer}
+#qr-studio .chip{border:1px solid #d5d7dd;border-radius:30px;padding:8px 13px;font-size:13px}
+#qr-studio .active{background:#f0f010;color:#171717;border-color:#a9a900}
+#qr-studio input:not([type=color]),#qr-studio select,#qr-studio textarea{width:100%;border:1px solid #d5d7dd;border-radius:14px;padding:10px;background:transparent;color:inherit}
+#qr-studio option{color:#171717;background:white}
+#qr-studio label{display:block;font-size:13px;margin:10px 0 5px}
+#qr-studio .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#qr-studio .preview{background:#f5f6f8;border-radius:18px;padding:18px;display:flex;justify-content:center;overflow:hidden}
+#qr-preview svg,#qr-preview canvas{max-width:100%;height:auto!important}
+#qr-studio .presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#qr-studio .preset{border:1px solid #d5d7dd;border-radius:12px;padding:8px 3px;font-size:11px;text-align:center}
+#qr-studio .preset svg{width:45px;height:45px;margin:0 auto 5px}
+#qr-studio summary{cursor:pointer;font-weight:700;padding:5px}
+#qr-studio .action{border:1px solid #ddd;border-radius:30px;padding:11px;font-weight:600;font-size:13px}
+#qr-studio .primary{background:#f0f010;color:#171717;border-color:#f0f010}
+#qr-studio .muted{font-size:12px;opacity:.7}
+#qr-studio .saved{display:flex;gap:10px;overflow-x:auto;padding:5px}
+#qr-studio .saved button{min-width:110px;border:1px solid #ddd;border-radius:16px;padding:10px}
+#qr-studio .saved svg{width:80px;height:80px;margin:auto}
+#qr-studio .sticky-download{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:1000px){
+#qr-studio{grid-template-columns:1fr 1fr}
+#qr-studio .wide{grid-column:1/-1}
+}
+</style>
+
+<div id="qr-studio">
+
+<section class="qr-card wide">
+<h3>1. Content</h3>
+<p class="muted mb-3">What should your QR code open?</p>
+<div id="qr-types" class="chips"></div>
+<div id="qr-fields" class="mt-4"></div>
+<p id="qr-count" class="muted mt-2"></p>
+</section>
+
+<section class="qr-card">
+<div class="flex justify-between items-center">
+<h3>Preview</h3>
+<button id="qr-reset" class="muted">Reset design</button>
+</div>
+<div class="preview">
+<div id="qr-preview"></div>
+</div>
+<p id="qr-info" class="muted text-center mt-3"></p>
+<div class="border rounded-2xl p-3 mt-4">
+<strong>Scannability</strong>
+<p id="qr-health" class="text-sm mt-2"></p>
+</div>
+</section>
+
+<section class="qr-card">
+<h3>Download</h3>
+<div class="pair">
+<button class="action primary" data-export="png">↓ PNG</button>
+<button class="action" data-export="svg">SVG (Vector)</button>
+<button class="action" data-export="pdf">PDF</button>
+<button class="action" data-export="copy">Copy Image</button>
+</div>
+<div class="pair mt-3">
+<div>
+<label>Image resolution</label>
+<select id="qr-size">
+<option>512</option>
+<option selected>1024</option>
+<option>2048</option>
+</select>
+</div>
+<div>
+<label>Print DPI</label>
+<select id="qr-dpi">
+<option>72</option>
+<option>150</option>
+<option selected>300</option>
+<option>600</option>
+</select>
+</div>
+</div>
+<p class="muted mt-4">Generated locally on your device.</p>
+</section>
+
+<section class="qr-card wide">
+<h3>2. Style Presets</h3>
+<p class="muted mb-3">Choose a design and customize it below.</p>
+<div id="qr-presets" class="presets"></div>
+</section>
+
+<details class="qr-card wide" open>
+<summary>3. Colors</summary>
+<div class="pair">
+<div>
+<label>Foreground</label>
+<input id="qr-fg" type="color" value="#0f172a">
+</div>
+<div>
+<label>Background</label>
+<input id="qr-bg" type="color" value="#ffffff">
+</div>
+<div>
+<label>Color mode</label>
+<select id="qr-gradient">
+<option value="solid">Solid</option>
+<option value="linear">Linear Gradient</option>
+<option value="radial">Radial Gradient</option>
+</select>
+</div>
+<div>
+<label>Second color</label>
+<input id="qr-fg2" type="color" value="#2563eb">
+</div>
+</div>
+</details>
+
+<details class="qr-card wide">
+<summary>4. Shapes & Corner Eyes</summary>
+<div class="pair">
+<div>
+<label>Module shape</label>
+<select id="qr-dots">
+<option value="square">Square</option>
+<option value="dots">Dots</option>
+<option value="rounded">Rounded</option>
+<option value="extra-rounded">Extra Rounded</option>
+<option value="classy">Classy</option>
+<option value="classy-rounded">Classy Rounded</option>
+</select>
+</div>
+<div>
+<label>Corner shape</label>
+<select id="qr-corner">
+<option value="square">Square</option>
+<option value="dot">Circle</option>
+<option value="extra-rounded">Rounded</option>
+</select>
+</div>
+<div>
+<label>Corner color</label>
+<input id="qr-eye" type="color" value="#0f172a">
+</div>
+<div>
+<label>Error correction</label>
+<select id="qr-level">
+<option>L</option>
+<option selected>M</option>
+<option>Q</option>
+<option>H</option>
+</select>
+</div>
+</div>
+</details>
+
+<details class="qr-card wide">
+<summary>5. Logo & Frame</summary>
+<label>Upload Logo</label>
+<input id="qr-logo" type="file" accept="image/png,image/jpeg,image/webp">
+<button id="qr-remove-logo" class="chip mt-2">Remove Logo</button>
+<label>Frame Caption</label>
+<input id="qr-caption" placeholder="SCAN ME" maxlength="40">
+<label>Caption position</label>
+<select id="qr-frame">
+<option value="none">No Frame</option>
+<option value="top">Above QR</option>
+<option value="bottom">Below QR</option>
+</select>
+</details>
+
+<section class="qr-card wide">
+<h3>Your QR Codes</h3>
+<p class="muted mb-3">Create multiple QR codes with the same design.</p>
+<div id="qr-saved" class="saved"></div>
+<div class="pair mt-4">
+<button id="qr-add" class="action primary">+ Add Another QR</button>
+<button id="qr-delete" class="action">Delete Selected</button>
+<button id="qr-zip" class="action">Download PNG ZIP</button>
+<button id="qr-svgzip" class="action">Download SVG ZIP</button>
+<button id="qr-allpdf" class="action">Download All PDF</button>
+</div>
+</section>
+
+<p id="qr-status" role="status" class="wide text-sm"></p>
+
+<section class="qr-card wide">
+<h3>How to use QR Code Generator</h3>
+<ol class="list-decimal pl-5 space-y-3 text-sm">
+<li>Choose your QR content type.</li>
+<li>Enter the required information.</li>
+<li>Customize colors, shapes and style.</li>
+<li>Add an optional logo and caption.</li>
+<li>Test the QR with your phone camera.</li>
+<li>Download or create additional codes.</li>
+</ol>
+</section>
+
+<section class="qr-card wide">
+<h3>Frequently Asked Questions</h3>
+<details class="border-b py-3">
+<summary>Do QR codes expire?</summary>
+<p class="text-sm mt-2">Static QR codes do not expire. Their destination must remain available.</p>
+</details>
+<details class="border-b py-3">
+<summary>Can I add my own logo?</summary>
+<p class="text-sm mt-2">Yes. Keep the logo small and test the code before printing.</p>
+</details>
+<details class="border-b py-3">
+<summary>Is my information uploaded?</summary>
+<p class="text-sm mt-2">QR generation and file exports run inside your browser.</p>
+</details>
+<details class="py-3">
+<summary>Can I generate multiple codes?</summary>
+<p class="text-sm mt-2">Yes. Add more codes and download them together.</p>
+</details>
+</section>
+
+<div class="qr-card sticky-download wide">
+<div>
+<strong>Your QR Code</strong>
+<p class="muted">Ready for export after generation</p>
+</div>
+<button class="action primary" data-export="png">↓ Download PNG</button>
+</div>
+
+</div>
+
+<script src="/js/vendor/qrcode.min.js"></script>
+<script src="/js/vendor/qr-code-styling.js"></script>
+<script src="/js/vendor/jspdf.umd.min.js"></script>
+<script src="/js/vendor/jszip.min.js"></script>
+<script src="/js/tools/qr-studio.js"></script>

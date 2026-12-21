@@ -1,0 +1,39 @@
+
+<div id="step9-tool" data-type="xml" class="<%= ui.card %>">
+<h2 class="text-xl font-bold mb-5">Excel XML Converter</h2>
+
+<label class="block font-semibold mb-2">Upload File</label>
+<input id="file" type="file"
+accept=".xlsx,.xls,.xml"
+class="block w-full mb-4">
+
+
+<select id="direction" class="<%= ui.input %> w-full mb-4">
+<option value="excel-xml">Excel to XML</option>
+<option value="xml-excel">XML to Excel</option>
+</select>
+
+<select id="sheet" class="<%= ui.input %> w-full mb-4"></select>
+
+<textarea id="output" readonly
+class="<%= ui.area %>"
+placeholder="Converted output preview..."></textarea>
+
+
+<div class="flex flex-wrap gap-3 mt-5">
+<button id="process" class="<%= ui.primary %>">Generate / Convert</button>
+<button id="download" class="<%= ui.ghost %>">Download File</button>
+
+<button id="reset" class="<%= ui.ghost %>">Reset</button>
+</div>
+
+<p id="status" class="text-sm mt-4" role="status"></p>
+</div>
+
+<%- include('_note') %>
+
+<script src="/js/vendor/xlsx.full.min.js"></script>
+<script src="/js/vendor/fast-xml-parser.min.js"></script>
+
+
+<script src="/js/tools/step9-tools.js"></script>

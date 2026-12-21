@@ -1,0 +1,47 @@
+
+<div id="step9-tool" data-type="barcode" class="<%= ui.card %>">
+<h2 class="text-xl font-bold mb-5">Barcode Generator</h2>
+
+<input id="content" class="<%= ui.input %> w-full mb-4"
+placeholder="Enter barcode value">
+
+<select id="format" class="<%= ui.input %> w-full mb-4">
+<option>CODE128</option>
+<option>CODE39</option>
+<option>EAN13</option>
+<option>EAN8</option>
+<option>UPC</option>
+<option>ITF14</option>
+<option>MSI</option>
+</select>
+
+<div class="grid grid-cols-2 gap-4 mb-4">
+<label>Bar Color
+<input id="foreground" type="color" value="#000000">
+</label>
+<label>Background
+<input id="background" type="color" value="#ffffff">
+</label>
+</div>
+
+<div class="bg-white rounded-2xl p-4 overflow-auto">
+<svg id="barcode-preview" class="max-w-full mx-auto"></svg>
+</div>
+
+<div class="flex flex-wrap gap-3 mt-5">
+<button id="process" class="<%= ui.primary %>">Generate / Convert</button>
+<button id="download" class="<%= ui.ghost %>">Download PNG</button>
+<button id="svg-download" class="<%= ui.ghost %>">Download SVG</button>
+<button id="reset" class="<%= ui.ghost %>">Reset</button>
+</div>
+
+<p id="status" class="text-sm mt-4" role="status"></p>
+</div>
+
+<%- include('_note') %>
+
+
+
+
+<script src="/js/vendor/JsBarcode.all.min.js"></script>
+<script src="/js/tools/step9-tools.js"></script>
