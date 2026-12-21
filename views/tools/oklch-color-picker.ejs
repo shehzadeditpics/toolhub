@@ -1,0 +1,22 @@
+<div class="<%= ui.card %>">
+    <div class="grid md:grid-cols-2 gap-6">
+        <div>
+            <div id="ok-swatch" class="h-40 rounded-2xl border border-gray-200/60 dark:border-zinc-800 mb-4"></div>
+            <% [['L','Lightness',0,1,0.001,0.78],['C','Chroma',0,0.4,0.001,0.17],['H','Hue',0,360,0.1,105]].forEach(function (s) { %>
+            <label class="flex items-center gap-3 mb-3 text-sm text-text-sub dark:text-gray-400"><span class="w-20"><%= s[1] %></span>
+                <input id="ok-<%= s[0] %>" type="range" min="<%= s[2] %>" max="<%= s[3] %>" step="<%= s[4] %>" value="<%= s[5] %>" class="flex-1 accent-[#f0f010]">
+                <span id="ok-<%= s[0] %>v" class="w-14 text-right font-mono text-text-main dark:text-white"></span></label>
+            <% }) %>
+        </div>
+        <div class="flex flex-col gap-3">
+            <% [['css','OKLCH (CSS)',true],['hex','HEX',false],['rgb','RGB (sRGB)',true]].forEach(function (f) { %>
+            <div><label for="ok-<%= f[0] %>" class="<%= ui.label %> !mb-1"><%= f[1] %></label>
+                <div class="flex gap-2"><input id="ok-<%= f[0] %>" type="text" <%= f[2] ? 'readonly' : '' %> class="<%= ui.input %> flex-1 font-mono" spellcheck="false" autocapitalize="off">
+                <button type="button" data-copy="<%= f[0] %>" class="<%= ui.ghost %>" aria-label="Copy <%= f[1] %>"><span class="material-symbols-outlined text-base">content_copy</span></button></div></div>
+            <% }) %>
+        </div>
+    </div>
+    <div id="ok-status" role="status" aria-live="polite" class="mt-4"></div>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/oklch-core.js"></script><script src="/js/tools/oklch-color-picker.js"></script>

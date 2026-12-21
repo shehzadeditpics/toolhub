@@ -1,0 +1,17 @@
+<div class="<%= ui.card %>">
+    <label for="at-file" class="<%= ui.label %>">Audio file</label>
+    <input id="at-file" type="file" accept="audio/*" class="block w-full text-sm text-text-sub dark:text-gray-400 file:mr-3 file:h-10 file:px-5 file:rounded-full file:border-0 file:bg-primary file:text-text-main file:font-semibold mb-4">
+    <div id="at-status" role="status" aria-live="polite" class="mb-4"></div>
+    <div id="at-ui" class="hidden">
+        <canvas id="at-wave" width="1000" height="160" class="w-full h-32 rounded-2xl bg-background-light dark:bg-background-dark border border-gray-200/60 dark:border-zinc-800 mb-3"></canvas>
+        <label class="flex items-center gap-3 text-sm text-text-sub dark:text-gray-400 mb-2"><span class="w-12">Start</span><input id="at-start" type="range" min="0" max="1" step="0.01" value="0" class="flex-1 accent-[#f0f010]"></label>
+        <label class="flex items-center gap-3 text-sm text-text-sub dark:text-gray-400 mb-3"><span class="w-12">End</span><input id="at-end" type="range" min="0" max="1" step="0.01" value="1" class="flex-1 accent-[#f0f010]"></label>
+        <div id="at-times" class="font-mono text-sm text-text-main dark:text-white mb-4"></div>
+        <div class="flex flex-wrap gap-2">
+            <button id="at-play" type="button" class="<%= ui.ghost %>">Preview</button>
+            <button id="at-save" type="button" class="<%= ui.primary %>"><span class="material-symbols-outlined text-base">download</span> Save as WAV</button>
+        </div>
+    </div>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/audio-core.js"></script><script src="/js/tools/audio-trimmer.js"></script>

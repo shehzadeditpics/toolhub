@@ -1,0 +1,15 @@
+<div class="<%= ui.card %>">
+    <div class="flex flex-wrap items-end gap-3 mb-4">
+        <div><label for="jd-name" class="<%= ui.label %> !mb-1">Root class name</label><input id="jd-name" type="text" value="Root" class="<%= ui.input %> w-44 font-mono" spellcheck="false" autocapitalize="off"></div>
+        <button id="jd-gen" type="button" class="<%= ui.primary %>">Generate</button>
+        <button id="jd-copy" type="button" class="<%= ui.ghost %>"><span class="material-symbols-outlined text-base">content_copy</span> Copy</button>
+        <button id="jd-save" type="button" class="<%= ui.ghost %>"><span class="material-symbols-outlined text-base">download</span> .dart</button>
+    </div>
+    <div id="jd-status" role="status" aria-live="polite" class="mb-4"></div>
+    <div class="grid md:grid-cols-2 gap-4">
+        <div><label for="jd-in" class="<%= ui.label %>">JSON</label><textarea id="jd-in" class="<%= ui.area %> !h-[45vh]" spellcheck="false" placeholder='{"id": 1, "name": "Ali"}'></textarea></div>
+        <div><label for="jd-out" class="<%= ui.label %>">Dart</label><textarea id="jd-out" class="<%= ui.area %> !h-[45vh]" readonly spellcheck="false"></textarea></div>
+    </div>
+    <%- include('_note') %>
+</div>
+<script src="/js/tools/common.js"></script><script src="/js/tools/dart-core.js"></script><script src="/js/tools/json-to-dart.js"></script>
