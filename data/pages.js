@@ -9,14 +9,17 @@ module.exports = {
     sections: [
       { h: 'What is ' + s.name + '?', p: [`${s.name} is a collection of free online tools for everyday PDF, image, developer and design tasks. No sign-up is needed and most tools work without sending your files anywhere.`] },
       { h: 'Privacy first', p: ['Our tools process your data inside your own browser. Your files and text stay on your device while you use a tool.'] },
-      { h: 'Get in touch', p: [`Found a bug or want a new tool? Email us at ${s.email}.`] }
+      { h: 'Get in touch', p: [`Found a bug or want a new tool? ${s.email ? 'Email us at ' + s.email : 'Message us on WhatsApp at ' + s.whatsapp}.`] }
     ]
   }),
   contact: (s) => ({
     title: 'Contact Us',
     description: `Contact ${s.name} for feedback, bug reports and tool requests.`,
     sections: [
-      { h: 'Email', p: [`For feedback, bug reports, tool requests or business enquiries, write to ${s.email}.`] },
+      ...(s.email ? [{ h: 'Email', p: [`For feedback, bug reports, tool requests or business enquiries, write to ${s.email}.`] }] : []),
+      { h: 'WhatsApp and phone', p: [`WhatsApp: ${s.whatsapp} (${s.whatsappUrl})`, `Mobile: ${s.phone}`] },
+      { h: 'Social media', p: [`Facebook: ${s.social.facebook}`, `TikTok: ${s.social.tiktok}`] },
+      { h: 'Developer', p: [`${s.name} is built and maintained by ${s.author}, a website and APK developer.`] },
       { h: 'Helpful details', p: ['If you are reporting a problem, please include the tool name, your browser and device, and what you expected to happen.'] }
     ]
   }),
@@ -30,7 +33,7 @@ module.exports = {
       { h: 'Analytics and advertising', p: [s.gaId ? 'With your consent, we use Google Analytics to understand how the site is used. Until you accept, analytics and advertising storage stays disabled.' : 'This site does not currently use analytics or advertising cookies.', 'If we add analytics or advertising in the future, we will ask for your consent first and update this page.'] },
       { h: 'Third-party services', p: ['Fonts and icons may be loaded from Google Fonts. Those requests may be visible to the provider under its own privacy policy.'] },
       { h: 'Children', p: ['This site is not directed at children under 13 and we do not knowingly collect personal information from them.'] },
-      { h: 'Contact', p: [`Questions about this policy? Email ${s.email}.`] }
+      { h: 'Contact', p: [`Questions about this policy? ${s.email ? 'Email ' + s.email : 'WhatsApp ' + s.whatsapp}.`] }
     ]
   }),
   terms: (s) => ({
