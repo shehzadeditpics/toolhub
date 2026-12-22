@@ -2,7 +2,6 @@ import { removeBackground } from '@imgly/background-removal';
 import JSZip from 'jszip';
 
 const $ = (id) => document.getElementById(id);
-const PUBLIC = location.origin + '/vendor/imgly/';
 const MAX_FILES = 20, MAX_MB = 25;
 const items = [];
 let cur = -1, bgImg = null, raf = 0, busy = false;
@@ -19,6 +18,7 @@ function addFiles(list) {
   }
   if (items.length && cur < 0) select(0); else renderList();
   $('stage').hidden = !items.length;
+  if (items.some((x) => !x.cutout)) runAll();
 }
 
 async function select(i) {
@@ -74,7 +74,11 @@ function compose(it, maxDim) {
     x.drawImage(it.img, -W * 0.05, -H * 0.05, W * 1.1, H * 1.1);
     x.filter = 'none';
   }
-  if (it.cutout) x.drawImage(feathered(it, W, H), 0, 0, W, H);
+  if (it.cutout) {
+    if ($('shadow').checked) { x.shadowColor = 'rgba(0,0,0,0.45)'; x.shadowBlur = W * 0.03; x.shadowOffsetY = W * 0.015; }
+    x.drawImage(feathered(it, W, H), 0, 0, W, H);
+    x.shadowColor = 'transparent';
+  }
   else x.drawImage(it.img, 0, 0, W, H);
   return c;
 }
@@ -99,7 +103,6 @@ async function runAll() {
       const [it, i] = todo[n];
       say('Processing ' + (n + 1) + ' of ' + todo.length + '...');
       const blob = await removeBackground(it.file, {
-        publicPath: PUBLIC,
         model: $('model').value,
         progress: (key, c, t) => {
           if (t) $('bar').style.width = Math.round((c / t) * 100) + '%';
@@ -137,7 +140,26 @@ $('drop').ondragover = (e) => e.preventDefault();
 $('drop').ondrop = (e) => { e.preventDefault(); addFiles(e.dataTransfer.files); };
 $('files').onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
 $('run').onclick = runAll;
-$('slider').oninput = (e) => { $('orig').style.clipPath = 'inset(0 ' + (100 - e.target.value) + '% 0 0)'; };
+const setSlide = (v) => { v = Math.max(0, Math.min(100, v)); $('slider').value = v; $('orig').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; $('handle').style.left = v + '%'; };
+$('slider').oninput = (e) => setSlide(+e.target.value);
+{ let drag = false; const mv = (e) => { const r = $('compare').getBoundingClientRect(); setSlide(((e.clientX - r.left) / r.width) * 100); };
+  $('compare').onpointerdown = (e) => { drag = true; $('compare').setPointerCapture(e.pointerId); mv(e); };
+  $('compare').onpointermove = (e) => { if (drag) mv(e); };
+  $('compare').onpointerup = () => { drag = false; }; }
+document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])]; if (f.length) addFiles(f); });
+$('drop').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('files').click(); } };
+$('shadow').onchange = draw;
+document.querySelectorAll('#swatches .sw').forEach((b) => (b.onclick = () => {
+  document.querySelectorAll('#swatches .sw').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  if (b.dataset.c) $('bg-color').value = b.dataset.c;
+  $('bg-mode').value = b.dataset.bg; $('bg-mode').onchange();
+}));
+$('copy').onclick = async () => {
+  const it = items[cur]; if (!it) return;
+  if (!it.cutout) { say('Wait for processing to finish first.'); return; }
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': await blobOf(compose(it), 'image/png') })]); say('Copied to clipboard.'); }
+  catch (e) { say('Copy is not supported in this browser. Use Download instead.'); }
+};
 $('bg-file').onchange = async (e) => { const f = e.target.files[0]; if (f) { bgImg = await loadImg(URL.createObjectURL(f)); draw(); } };
 $('bg-mode').onchange = () => {
   const m = $('bg-mode').value;

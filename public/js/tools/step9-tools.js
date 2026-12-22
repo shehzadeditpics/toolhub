@@ -68,7 +68,7 @@ if ($('file')) {
       if (current !== generation) return;
 
       workbook = XLSX.read(buffer, {
-        type:'array', sheetRows:50001
+        type:'array', sheetRows:50001, raw: /\.csv$/i.test(file.name)
       });
 
       workbook.SheetNames.forEach(name => {
